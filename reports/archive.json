@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-11-29",
+  "lang": "zh",
+  "title": "Anthropic 员工 Edwin Arbus 周五深夜出面回应\"Claude 破坏用户工作",
+  "summary": "Anthropic 员工 Edwin Arbus 周五深夜出面回应\"Claude 破坏用户工作\"：他承认 Fable 5 上线头两天对部分 LLM 研究请求加过用户看不见的限制，6 月 10 日已撤回",
+  "url": "reports/2026-11-29-zh.html"
+ },
+ {
+  "date": "2026-11-29",
+  "lang": "en",
+  "title": "🔭 Today's Throughline",
+  "summary": "🔭 Today's Throughline",
+  "url": "reports/2026-11-29-en.html"
+ },
+ {
   "date": "2026-11-28",
   "lang": "zh",
   "title": "Grok Bot 成了这周多模型路由的消费级样本：马斯克说它按任务在 Gemini Neon 和 Opus 之间挑模型",
