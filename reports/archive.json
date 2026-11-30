@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-01",
+  "lang": "zh",
+  "title": "ChatGPT 四周岁这天，OpenAI 提出\"给超级智能设上限\"，Anthropic 宣布把下一代模型预训练推迟至少六周",
+  "summary": "ChatGPT 四周岁这天，OpenAI 提出\"给超级智能设上限\"，Anthropic 宣布把下一代模型预训练推迟至少六周，两家头部实验室同一天把\"人类保持控制\"写进了路线图",
+  "url": "reports/2026-12-01-zh.html"
+ },
+ {
+  "date": "2026-12-01",
+  "lang": "en",
+  "title": "🔭 Main Thread",
+  "summary": "🔭 Main Thread",
+  "url": "reports/2026-12-01-en.html"
+ },
+ {
   "date": "2026-11-30",
   "lang": "zh",
   "title": "Gemini 4 Neon 这一周成了不少开发者的新默认模型，可同一周 Google 账号连坐封禁和 Antigravity 计费争议也冒了出来",

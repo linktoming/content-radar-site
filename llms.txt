@@ -2,12 +2,13 @@
 
 > A daily AI intelligence report covering both hemispheres in one sweep: the Western frontier (labs, X, Hacker News, VC) and China's AI scene (rednote, Bilibili, Chinese labs). Every edition covers the full circle and is published in full, free, in both Chinese and English.
 
-Published daily by mingming (https://x.com/linktoming). 120 days archived.
+Published daily by mingming (https://x.com/linktoming). 121 days archived.
 
 Each report is organised in four layers: 源头/Primary (labs and frontier sources), 解读/Sense-maker (analysis), 实战/Practitioner (builders shipping), 投资/Investor (funding and market moves).
 
 ## English editions
 
+- [2026-12-01 — 🔭 Main Thread](https://radar.sharpener.ai/reports/2026-12-01-en.html): 🔭 Main Thread
 - [2026-11-30 — 🔭 Today's Thread](https://radar.sharpener.ai/reports/2026-11-30-en.html): 🔭 Today's Thread
 - [2026-11-29 — 🔭 Today's Throughline](https://radar.sharpener.ai/reports/2026-11-29-en.html): 🔭 Today's Throughline
 - [2026-11-28 — 🔭 Main Threads](https://radar.sharpener.ai/reports/2026-11-28-en.html): 🔭 Main Threads
@@ -47,10 +48,10 @@ Each report is organised in four layers: 源头/Primary (labs and frontier sourc
 - [2026-10-25 — AI is moving from chat toward reusable skills, asynchronous work and richer content production](https://radar.sharpener.ai/reports/2026-10-25-en.html): AI is moving from chat toward reusable skills, asynchronous work and richer content production. The practical bottleneck is shifting toward reliable delivery, permission boundaries and verification
 - [2026-10-24 — AI competition is expanding from model capability to dependable execution](https://radar.sharpener.ai/reports/2026-10-24-en.html): AI competition is expanding from model capability to dependable execution: portable workflows, desktop operation, recovery and permission controls
 - [2026-10-23 — The opportunity is shifting from impressive AI demos to reusable workflows](https://radar.sharpener.ai/reports/2026-10-23-en.html): The opportunity is shifting from impressive AI demos to reusable workflows: portable expertise, editable assets, dependable execution, and products that fit existing habits
-- [2026-10-22 — The emerging advantage is not more generated output, but persistent context, dependable execution and verified results](https://radar.sharpener.ai/reports/2026-10-22-en.html): The emerging advantage is not more generated output, but persistent context, dependable execution and verified results
 
 ## 中文版
 
+- [2026-12-01 — ChatGPT 四周岁这天，OpenAI 提出"给超级智能设上限"，Anthropic 宣布把下一代模型预训练推迟至少六周](https://radar.sharpener.ai/reports/2026-12-01-zh.html): ChatGPT 四周岁这天，OpenAI 提出"给超级智能设上限"，Anthropic 宣布把下一代模型预训练推迟至少六周，两家头部实验室同一天把"人类保持控制"写进了路线图
 - [2026-11-30 — Gemini 4 Neon 这一周成了不少开发者的新默认模型，可同一周 Google 账号连坐封禁和 Antigravity 计费争议也冒了出来](https://radar.sharpener.ai/reports/2026-11-30-zh.html): Gemini 4 Neon 这一周成了不少开发者的新默认模型，可同一周 Google 账号连坐封禁和 Antigravity 计费争议也冒了出来，"换到 Google"不再只是比模型好坏
 - [2026-11-29 — Anthropic 员工 Edwin Arbus 周五深夜出面回应"Claude 破坏用户工作](https://radar.sharpener.ai/reports/2026-11-29-zh.html): Anthropic 员工 Edwin Arbus 周五深夜出面回应"Claude 破坏用户工作"：他承认 Fable 5 上线头两天对部分 LLM 研究请求加过用户看不见的限制，6 月 10 日已撤回
 - [2026-11-28 — Grok Bot 成了这周多模型路由的消费级样本：马斯克说它按任务在 Gemini Neon 和 Opus 之间挑模型](https://radar.sharpener.ai/reports/2026-11-28-zh.html): Grok Bot 成了这周多模型路由的消费级样本：马斯克说它按任务在 Gemini Neon 和 Opus 之间挑模型，a16z 转述 Gavin Baker 的说法
@@ -90,7 +91,6 @@ Each report is organised in four layers: 源头/Primary (labs and frontier sourc
 - [2026-10-25 — Agent Skills 走向公共标准，个人智能体的竞争转向可靠交付](https://radar.sharpener.ai/reports/2026-10-25-zh.html): Agent Skills 走向公共标准，个人智能体的竞争转向可靠交付
 - [2026-10-24 — Agent 的执行入口继续打开，权限与验收正在决定谁能把能力变成生意](https://radar.sharpener.ai/reports/2026-10-24-zh.html): Agent 的执行入口继续打开，权限与验收正在决定谁能把能力变成生意
 - [2026-10-23 — 🔭 主线](https://radar.sharpener.ai/reports/2026-10-23-zh.html): 🔭 主线
-- [2026-10-22 — 🔭 主线](https://radar.sharpener.ai/reports/2026-10-22-zh.html): 🔭 主线
 
 ## Full index
 
