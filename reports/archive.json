@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-02",
+  "lang": "zh",
+  "title": "Amazon 在 re:Invent 放出 1.1 万亿参数的开放权重模型 Ergo，同一周 AWS 被曝要把 Claude 装进客户自己的机房",
+  "summary": "Amazon 在 re:Invent 放出 1.1 万亿参数的开放权重模型 Ergo，同一周 AWS 被曝要把 Claude 装进客户自己的机房、OpenAI 把 Cyber 模型上架 Bedrock",
+  "url": "reports/2026-12-02-zh.html"
+ },
+ {
+  "date": "2026-12-02",
+  "lang": "en",
+  "title": "🔭 Today's Thread",
+  "summary": "🔭 Today's Thread",
+  "url": "reports/2026-12-02-en.html"
+ },
+ {
   "date": "2026-12-01",
   "lang": "zh",
   "title": "ChatGPT 四周岁这天，OpenAI 提出\"给超级智能设上限\"，Anthropic 宣布把下一代模型预训练推迟至少六周",
