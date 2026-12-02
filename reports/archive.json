@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-03",
+  "lang": "zh",
+  "title": "企业要自己握住模型成了这周的共识：OpenAI 允许客户在自家机房里跑它的模型，YC 投的 River AI 靠帮公司后训练开放权重模型做到 1 亿美元营收",
+  "summary": "企业要自己握住模型成了这周的共识：OpenAI 允许客户在自家机房里跑它的模型，YC 投的 River AI 靠帮公司后训练开放权重模型做到 1 亿美元营收",
+  "url": "reports/2026-12-03-zh.html"
+ },
+ {
+  "date": "2026-12-03",
+  "lang": "en",
+  "title": "🔭 Today's Thread",
+  "summary": "🔭 Today's Thread",
+  "url": "reports/2026-12-03-en.html"
+ },
+ {
   "date": "2026-12-02",
   "lang": "zh",
   "title": "Amazon 在 re:Invent 放出 1.1 万亿参数的开放权重模型 Ergo，同一周 AWS 被曝要把 Claude 装进客户自己的机房",
