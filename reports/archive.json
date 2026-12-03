@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-04",
+  "lang": "zh",
+  "title": "八家科技公司联名催促后量子迁移：Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI",
+  "summary": "八家科技公司联名催促后量子迁移：Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 同日发表声明，支持美国政府加速切换到 NIST 后量子标准",
+  "url": "reports/2026-12-04-zh.html"
+ },
+ {
+  "date": "2026-12-04",
+  "lang": "en",
+  "title": "The same model news (MiniMax M4, GLM-5.4, Qwen4) was repeated across many Chinese AI dailies",
+  "summary": "The same model news (MiniMax M4, GLM-5.4, Qwen4) was repeated across many Chinese AI dailies. Harness and agent-console tools are now being compared head to head",
+  "url": "reports/2026-12-04-en.html"
+ },
+ {
   "date": "2026-12-03",
   "lang": "zh",
   "title": "企业要自己握住模型成了这周的共识：OpenAI 允许客户在自家机房里跑它的模型，YC 投的 River AI 靠帮公司后训练开放权重模型做到 1 亿美元营收",
