@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-05",
+  "lang": "zh",
+  "title": "Qwen4-35B-A3B 以 Apache 2.0 开源：35B 总参、3B 激活、原生多模态和 100 万 token 上下文",
+  "summary": "Qwen4-35B-A3B 以 Apache 2.0 开源：35B 总参、3B 激活、原生多模态和 100 万 token 上下文，量化后 18GB 内存就能本地跑，发布当天 vLLM、SGLang、Ollama",
+  "url": "reports/2026-12-05-zh.html"
+ },
+ {
+  "date": "2026-12-05",
+  "lang": "en",
+  "title": "🔭 Today's Throughline",
+  "summary": "🔭 Today's Throughline",
+  "url": "reports/2026-12-05-en.html"
+ },
+ {
   "date": "2026-12-04",
   "lang": "zh",
   "title": "八家科技公司联名催促后量子迁移：Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI",
