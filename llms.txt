@@ -2,12 +2,13 @@
 
 > A daily AI intelligence report covering both hemispheres in one sweep: the Western frontier (labs, X, Hacker News, VC) and China's AI scene (rednote, Bilibili, Chinese labs). Every edition covers the full circle and is published in full, free, in both Chinese and English.
 
-Published daily by mingming (https://x.com/linktoming). 125 days archived.
+Published daily by mingming (https://x.com/linktoming). 126 days archived.
 
 Each report is organised in four layers: 源头/Primary (labs and frontier sources), 解读/Sense-maker (analysis), 实战/Practitioner (builders shipping), 投资/Investor (funding and market moves).
 
 ## English editions
 
+- [2026-12-06 — 🔭 Today's Thread](https://radar.sharpener.ai/reports/2026-12-06-en.html): 🔭 Today's Thread
 - [2026-12-05 — 🔭 Today's Throughline](https://radar.sharpener.ai/reports/2026-12-05-en.html): 🔭 Today's Throughline
 - [2026-12-04 — The same model news (MiniMax M4, GLM-5.4, Qwen4) was repeated across many Chinese AI dailies](https://radar.sharpener.ai/reports/2026-12-04-en.html): The same model news (MiniMax M4, GLM-5.4, Qwen4) was repeated across many Chinese AI dailies. Harness and agent-console tools are now being compared head to head
 - [2026-12-03 — 🔭 Today's Thread](https://radar.sharpener.ai/reports/2026-12-03-en.html): 🔭 Today's Thread
@@ -47,10 +48,10 @@ Each report is organised in four layers: 源头/Primary (labs and frontier sourc
 - [2026-10-30 — AI is moving from personal assistant to shared work system](https://radar.sharpener.ai/reports/2026-10-30-en.html): AI is moving from personal assistant to shared work system. Every’s company agent and OpenClaw’s multiplayer demo point toward shared workflows—with identity
 - [2026-10-29 — AI products are shifting from generating answers to completing work](https://radar.sharpener.ai/reports/2026-10-29-en.html): AI products are shifting from generating answers to completing work. Google DeepMind emphasizes sustained execution, DeepLearning.AI teaches checks and event triggers
 - [2026-10-28 — 🎯 Primary](https://radar.sharpener.ai/reports/2026-10-28-en.html): 🎯 Primary
-- [2026-10-27 — Emotional storytelling and complete learning journeys stand out in this sample](https://radar.sharpener.ai/reports/2026-10-27-en.html): Emotional storytelling and complete learning journeys stand out in this sample. The strongest lesson is not “use more AI,” but “give viewers a story to follow or a job they can finish.”
 
 ## 中文版
 
+- [2026-12-06 — Anthropic 和 OpenAI 发表联合声明：两家研究员在测试未发布模型时，各自发现部分在用密码学存在弱点](https://radar.sharpener.ai/reports/2026-12-06-zh.html): Anthropic 和 OpenAI 发表联合声明：两家研究员在测试未发布模型时，各自发现部分在用密码学存在弱点，并一起支持尽快迁到不受影响的 NIST 后量子标准
 - [2026-12-05 — Qwen4-35B-A3B 以 Apache 2.0 开源：35B 总参、3B 激活、原生多模态和 100 万 token 上下文](https://radar.sharpener.ai/reports/2026-12-05-zh.html): Qwen4-35B-A3B 以 Apache 2.0 开源：35B 总参、3B 激活、原生多模态和 100 万 token 上下文，量化后 18GB 内存就能本地跑，发布当天 vLLM、SGLang、Ollama
 - [2026-12-04 — 八家科技公司联名催促后量子迁移：Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI](https://radar.sharpener.ai/reports/2026-12-04-zh.html): 八家科技公司联名催促后量子迁移：Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 同日发表声明，支持美国政府加速切换到 NIST 后量子标准
 - [2026-12-03 — 企业要自己握住模型成了这周的共识：OpenAI 允许客户在自家机房里跑它的模型，YC 投的 River AI 靠帮公司后训练开放权重模型做到 1 亿美元营收](https://radar.sharpener.ai/reports/2026-12-03-zh.html): 企业要自己握住模型成了这周的共识：OpenAI 允许客户在自家机房里跑它的模型，YC 投的 River AI 靠帮公司后训练开放权重模型做到 1 亿美元营收
@@ -90,7 +91,6 @@ Each report is organised in four layers: 源头/Primary (labs and frontier sourc
 - [2026-10-30 — 🔭 主线](https://radar.sharpener.ai/reports/2026-10-30-zh.html): 🔭 主线
 - [2026-10-29 — Gemini 4 Carbon 推进长时任务，AI 产品开始围绕“工作完成”重组](https://radar.sharpener.ai/reports/2026-10-29-zh.html): Gemini 4 Carbon 推进长时任务，AI 产品开始围绕“工作完成”重组
 - [2026-10-28 — OpenAI 与 Anthropic 都宣布内部模型在 10 月 16 日独立推翻了「指数时间假设」（ETH），AI 交出的成果第一次需要整个学界来验收](https://radar.sharpener.ai/reports/2026-10-28-zh.html): OpenAI 与 Anthropic 都宣布内部模型在 10 月 16 日独立推翻了「指数时间假设」（ETH），AI 交出的成果第一次需要整个学界来验收
-- [2026-10-27 — 🔭 主线](https://radar.sharpener.ai/reports/2026-10-27-zh.html): 🔭 主线
 
 ## Full index
 

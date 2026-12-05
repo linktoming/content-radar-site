@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-06",
+  "lang": "zh",
+  "title": "Anthropic 和 OpenAI 发表联合声明：两家研究员在测试未发布模型时，各自发现部分在用密码学存在弱点",
+  "summary": "Anthropic 和 OpenAI 发表联合声明：两家研究员在测试未发布模型时，各自发现部分在用密码学存在弱点，并一起支持尽快迁到不受影响的 NIST 后量子标准",
+  "url": "reports/2026-12-06-zh.html"
+ },
+ {
+  "date": "2026-12-06",
+  "lang": "en",
+  "title": "🔭 Today's Thread",
+  "summary": "🔭 Today's Thread",
+  "url": "reports/2026-12-06-en.html"
+ },
+ {
   "date": "2026-12-05",
   "lang": "zh",
   "title": "Qwen4-35B-A3B 以 Apache 2.0 开源：35B 总参、3B 激活、原生多模态和 100 万 token 上下文",
