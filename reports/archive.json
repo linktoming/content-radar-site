@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-07",
+  "lang": "zh",
+  "title": "缓存命中率成了前沿模型的真实价格：SemiAnalysis 测出 Gemini 4 Neon 在 Antigravity 里的缓存未命中成本占比从约 80%",
+  "summary": "缓存命中率成了前沿模型的真实价格：SemiAnalysis 测出 Gemini 4 Neon 在 Antigravity 里的缓存未命中成本占比从约 80% 降到 40%，走 API 的客户却还在为未命中买单",
+  "url": "reports/2026-12-07-zh.html"
+ },
+ {
+  "date": "2026-12-07",
+  "lang": "en",
+  "title": "🔭 Today's Thread",
+  "summary": "🔭 Today's Thread",
+  "url": "reports/2026-12-07-en.html"
+ },
+ {
   "date": "2026-12-06",
   "lang": "zh",
   "title": "Anthropic 和 OpenAI 发表联合声明：两家研究员在测试未发布模型时，各自发现部分在用密码学存在弱点",

@@ -1,0 +1,406 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>缓存命中率成了前沿模型的真实价格：SemiAnalysis 测出 Gemini 4 Neon 在 Antigravity 里的缓存未命中成本占比从约 80% · AI情报</title>
+<meta name="description" content="缓存命中率成了前沿模型的真实价格：SemiAnalysis 测出 Gemini 4 Neon 在 Antigravity 里的缓存未命中成本占比从约 80% 降到 40%，走 API 的客户却还在为未命中买单">
+<link rel="canonical" href="https://radar.sharpener.ai/reports/2026-12-07-zh.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="AI情报" href="/feed-zh.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI情报">
+<meta property="og:title" content="缓存命中率成了前沿模型的真实价格：SemiAnalysis 测出 Gemini 4 Neon 在 Antigravity 里的缓存未命中成本占比从约 80%">
+<meta property="og:description" content="缓存命中率成了前沿模型的真实价格：SemiAnalysis 测出 Gemini 4 Neon 在 Antigravity 里的缓存未命中成本占比从约 80% 降到 40%，走 API 的客户却还在为未命中买单">
+<meta property="og:url" content="https://radar.sharpener.ai/reports/2026-12-07-zh.html">
+<meta property="og:image" content="https://radar.sharpener.ai/assets/og.png">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-07">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="缓存命中率成了前沿模型的真实价格：SemiAnalysis 测出 Gemini 4 Neon 在 Antigravity 里的缓存未命中成本占比从约 80%">
+<meta name="twitter:description" content="缓存命中率成了前沿模型的真实价格：SemiAnalysis 测出 Gemini 4 Neon 在 Antigravity 里的缓存未命中成本占比从约 80% 降到 40%，走 API 的客户却还在为未命中买单">
+<meta name="twitter:image" content="https://radar.sharpener.ai/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"缓存命中率成了前沿模型的真实价格：SemiAnalysis 测出 Gemini 4 Neon 在 Antigravity 里的缓存未命中成本占比从约 80%","description":"缓存命中率成了前沿模型的真实价格：SemiAnalysis 测出 Gemini 4 Neon 在 Antigravity 里的缓存未命中成本占比从约 80% 降到 40%，走 API 的客户却还在为未命中买单","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","url":"https://radar.sharpener.ai/reports/2026-12-07-zh.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.sharpener.ai/reports/2026-12-07-zh.html"},"image":"https://radar.sharpener.ai/assets/og.png","author":{"@type":"Person","name":"mingming","url":"https://radar.sharpener.ai","sameAs":["https://x.com/linktoming","https://www.linkedin.com/in/mingmingwang001"]},"publisher":{"@type":"Organization","name":"AI情报","url":"https://radar.sharpener.ai","logo":{"@type":"ImageObject","url":"https://radar.sharpener.ai/apple-touch-icon.png"}},"isAccessibleForFree":true,"about":[{"@type":"Thing","name":"Artificial intelligence"},{"@type":"Thing","name":"AI agents"},{"@type":"Thing","name":"Large language models"},{"@type":"Thing","name":"AI industry news"}]}</script>
+<style>
+:root{--ground:#ECEDEF;--surface:#F6F7F8;--raised:#FFF;--ink:#141821;--muted:#5C6470;--faint:#8A909A;--line:#D7DADF;--line-soft:#E4E6EA;--east:#C67A16;--west:#3E718F;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Songti SC","Noto Serif CJK SC",Georgia,serif;--mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,monospace}
+@media(prefers-color-scheme:dark){:root{--ground:#0B0E13;--surface:#111620;--raised:#151B26;--ink:#DCE3EC;--muted:#8A94A2;--faint:#5E6875;--line:#252F3C;--line-soft:#1B222D;--east:#E0912E;--west:#5C93B0}}
+:root[data-theme=light]{--ground:#ECEDEF;--surface:#F6F7F8;--raised:#FFF;--ink:#141821;--muted:#5C6470;--faint:#8A909A;--line:#D7DADF;--line-soft:#E4E6EA;--east:#C67A16;--west:#3E718F}
+:root[data-theme=dark]{--ground:#0B0E13;--surface:#111620;--raised:#151B26;--ink:#DCE3EC;--muted:#8A94A2;--faint:#5E6875;--line:#252F3C;--line-soft:#1B222D;--east:#E0912E;--west:#5C93B0}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Segoe UI",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+.meridian{position:fixed;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(180deg,transparent,var(--east) 12%,var(--line) 50%,var(--west) 88%,transparent);opacity:.28;z-index:0}
+@media(max-width:900px){.meridian{display:none}}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ground) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--east);box-shadow:0 0 0 3px color-mix(in srgb,var(--east) 22%,transparent)}
+.controls{display:flex;align-items:center;gap:10px}
+.edtag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.iconbtn{font-family:var(--mono);font-size:12px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:3px;padding:6px 8px;cursor:pointer}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.report-page{position:relative;z-index:1;padding:40px 0 20px}
+.rp-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:22px;border-bottom:1px solid var(--line-soft);margin-bottom:14px;flex-wrap:wrap}
+.pill{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:100px;border:1px solid var(--line);color:var(--west)}
+.rp-title{font-family:var(--serif);font-weight:600;font-size:clamp(25px,4.2vw,36px);line-height:1.2;letter-spacing:-.012em;margin:18px 0 26px;text-wrap:balance}
+.rp-body{font-size:16.5px}
+.rp-body h2{font-family:var(--serif);font-size:26px;letter-spacing:-.01em;margin:40px 0 4px;padding-top:20px;border-top:1px solid var(--line-soft)}
+.rp-body h2:first-child{border-top:0;padding-top:0;margin-top:8px}
+.rp-body h3{font-family:var(--serif);font-size:19px;margin:26px 0 6px}
+.rp-body p{margin:12px 0}
+.rp-body strong{color:var(--ink)}
+.rp-body a{color:var(--east);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--east) 30%,transparent)}
+.rp-body a:hover{border-bottom-color:var(--east)}
+.rp-body ul{padding-left:0;list-style:none}
+.rp-body li{padding:5px 0 5px 20px;position:relative}
+.rp-body li::before{content:"·";position:absolute;left:4px;color:var(--east);font-weight:700}
+.rp-body table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;display:block;overflow-x:auto}
+.rp-body th,.rp-body td{border:1px solid var(--line-soft);padding:8px 10px;text-align:left}
+.rp-body blockquote{margin:16px 0;padding:2px 18px;border-left:2px solid var(--east);color:var(--muted)}
+.rp-nav{margin:46px 0 0;padding-top:22px;border-top:1px solid var(--line-soft);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rp-nav a{display:flex;flex-direction:column;gap:5px;padding:14px 16px;border:1px solid var(--line);border-radius:5px;transition:border-color .2s,transform .18s}
+.rp-nav a:hover{border-color:var(--east);transform:translateY(-2px)}
+.rp-nav .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--east)}
+.rp-nav .t{font-size:14px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rp-nav-next{text-align:right;align-items:flex-end}
+.rp-nav-all{grid-column:1/-1;flex-direction:row!important;justify-content:center;border-style:dashed!important;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+@media(max-width:560px){.rp-nav{grid-template-columns:1fr}.rp-nav-next{text-align:left;align-items:flex-start}}
+.rp-cta{margin:44px 0 10px;padding:26px;background:var(--surface);border:1px solid var(--line);border-radius:5px;text-align:center}
+.rp-cta p{margin:0 0 16px;color:var(--muted)}
+.btn{font-family:var(--mono);font-size:13px;letter-spacing:.04em;padding:12px 20px;border-radius:3px;cursor:pointer;border:1px solid var(--ink);display:inline-block}
+.btn.primary{background:var(--ink);color:var(--ground)}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px 0 50px;margin-top:20px}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:baseline}
+/* the report wrap is only 760px: let the tagline wrap internally so the byline
+   still holds the right edge instead of dropping to its own line */
+.foot .sig{flex:1 1 300px;min-width:0;font-family:var(--serif);font-size:15.5px;line-height:1.7;color:var(--ink)}
+.foot .meta{flex:0 0 auto;white-space:nowrap;font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.06em}
+.foot .dom{color:var(--east)}
+::selection{background:color-mix(in srgb,var(--east) 30%,transparent)}
+</style><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5c11ed430a7843f2abf57ca8d4bcae46"}'></script><!-- End Cloudflare Web Analytics --></head><body>
+<div class="meridian" aria-hidden="true"></div>
+<header><div class="wrap bar">
+  <a class="brand" href="/"><span class="dot"></span><span>AI情报</span></a>
+  <div class="controls">
+    <span class="edtag">中文版</span>
+    <button class="iconbtn" id="theme" aria-label="Toggle theme">◐</button>
+  </div>
+</div></header>
+<main class="wrap report-page">
+  <article>
+    <div class="rp-head">
+      <div class="eyebrow"><time datetime="2026-12-07">2026 · 12 · 07 · 每日 AI 情报</time></div>
+      <span class="pill free">公开免费版</span>
+    </div>
+    <h1 class="rp-title">缓存命中率成了前沿模型的真实价格：SemiAnalysis 测出 Gemini 4 Neon 在 Antigravity 里的缓存未命中成本占比从约 80%</h1>
+    <div class="rp-body"><h2>🔭 今日主线</h2>
+<p><strong>缓存命中率成了前沿模型的真实价格：SemiAnalysis 测出 Gemini 4 Neon 在 Antigravity 里的缓存未命中成本占比从约 80% 降到 40%，走 API 的客户却还在为未命中买单。</strong></p>
+<p>今日扫描 124 个名册实体 · 16 条采集通道 · 1,299 条原始内容 · 994 条候选（515 条语义候选 + 479 条名册召回）。</p>
+<p>这条线从源头一路传到了实践层。<a href="https://x.com/SemiAnalysis_/status/2129380386383818876">SemiAnalysis</a> 的账是：命中率从约 70% 提到约 94%，Neon 每十亿输入 token 的成本从 $1,129 降到 $445，就算缓存做到完美也只能再省 $171；但修复只上了 Antigravity，API 侧命中率一直停在 86–89%。Google 的 <a href="https://x.com/_philschmid/status/2129553696359104561">Philipp Schmid</a> 回应称命中率又提升了 10–12%。<a href="https://x.com/dylan522p/status/2129033570245288132">dylan522p</a> 换算成营收：按现在的命中率约 $72M，如果做到 Astra 那样的命中率只有约 $44M，差出来的就是用户多付的钱。到了实践层，OpenClaw 维护者 <a href="https://x.com/obviyus/status/2129231176422592515">obviyus</a> 在一个日用 100 亿+ token 的实例上把命中率从 94% 提到 98%，额度多出约 30%；MiniMax 开源了 <a href="https://x.com/RyanLeeMiniMax/status/2129608621751505135">MFlashKV</a>，把 KV cache 从每 GB 约 $220 的 HBM 搬到 SSD 上。Baseten 的 <a href="https://x.com/aiDotEngineer/status/2129576598881898640">Philip Kiely</a> 总结得最直接：token 便宜，任务照样可以很贵。</p>
+<p>第二条线是 harness 越做越薄：微软论文《Freehand》发现，<a href="https://x.com/rohanpaul_ai/status/2129429322507436078">只给前沿 agent 一个 shell、不替它做决定，分数更高、成本更低</a>；<a href="https://www.qbitai.com/2026/12/515599.html">量子位</a>报道 MSRA 的开源框架只用一个 bash 就赢了三家官方 harness。第三条线是算力地缘：<a href="https://x.com/FaceTheNation/status/2129612668415701311">Hugging Face 正在被 Nvidia 收购</a>，Clem Delangue 在电视上说 <a href="https://x.com/CEOinterview/status/2129403975464280288">Google、Anthropic、OpenAI 任何一家的算力都抵得上整个中国</a>；同一天司法部长表态<a href="https://x.com/StockSavvyShay/status/2129608418130616742">没有证据显示 Nvidia 违法</a>。拿两张答案卷对照：AINews 和 TLDR 最新一期都停在 12-04（预训练曲线 / Qwen 4、Cognition $78B），周末这条缓存经济线两张卷都还没写到。</p>
+<h2>🎯 源头 · Primary</h2>
+<h3>📦 本日发布</h3>
+<ul>
+<li><strong>OpenClaw 📌 稳定版 v2026.12.3</strong>：插件安装中断后，要先审批能力才能加载；模型卡在工具调用时会切到备用模型，限流后也不会重复执行命令。<a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.3">release</a></li>
+<li><strong>OpenClaw v2026.10.35 extended-stable</strong>（12-06 新发）：只更新网关的 LTS 线，以 10 月底版本为基线，补上安全修复，Doctor 不会再在更新途中重启 Gateway。<a href="https://github.com/openclaw/openclaw/releases/tag/v2026.10.35">release</a></li>
+<li><strong>OpenClaw v2026.12.6-beta.1</strong>：可以按角色分享单个会话，iPhone 聊天界面重做，Talk 支持 Gemini 4。<a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.6-beta.1">release</a></li>
+<li><strong>SGLang v1.0.0</strong>：进入 1.x，不支持的设置直接报错，新 Rust router 上线，DeepSeek-V4.1-Flash 单卡吞吐最高提升 59%。<a href="https://github.com/sgl-project/sglang/releases/tag/v1.0.0">release</a></li>
+<li><strong>Ollama v0.40.22-rc0</strong>：只显示 Qwen4 实际支持的推理档位，Inkling 2 Mini 在 Metal 上提速，MLX 会保留闲置会话缓存。<a href="https://github.com/ollama/ollama/releases/tag/v0.40.22-rc0">release</a></li>
+</ul>
+<h3>OpenAI</h3>
+<ul>
+<li><strong>OpenAI</strong> · 和 Anthropic 联合发布密码学声明，后量子迁移这件事从行业倡议变成了两家实验室共同背书。<a href="https://x.com/OpenAI/status/2129265016436334731">X</a></li>
+<li><strong>OpenAI News</strong> · 声明原文说受影响的只是部分在用的密码学，NIST 后量子标准没有受影响。<a href="https://openai.com/index/joint-statement-recent-advances-cryptography">博客</a></li>
+<li><strong>OpenAI</strong> · dots 开放给全球 Plus 及以上套餐，欧盟和英国也包括在内。<a href="https://x.com/OpenAI/status/2128136924430991456">X</a></li>
+<li><strong>OpenAI</strong> · dots 入门教程：连上邮箱和日历后，它会在对话之外继续干活，需要时主动来找你。<a href="https://www.youtube.com/watch?v=HyOg_PdrvGg">YouTube</a></li>
+<li><strong>OpenAI</strong> · 基金会拿出 1 亿美元帮非营利组织落地 AI，工具不限于 OpenAI 自家产品。<a href="https://x.com/OpenAI/status/2128580034936087028">X</a></li>
+<li><strong>OpenAI</strong> · 用三种手段一起量化对齐：固定任务评测、训练和内部部署期间的监控、对抗式审计。<a href="https://x.com/OpenAI/status/2128551052429635794">X</a></li>
+<li><strong>OpenAI News</strong> · 加州政府机构用 ChatGPT Enterprise 免按人头的月费、用量五折，公共部门开始按用量计价。<a href="https://openai.com/index/expanding-ai-access-california-government">博客</a></li>
+<li><strong>OpenAI News</strong> · Sierra 用 Codex 两天做完原计划三个月的内部平台工作。<a href="https://openai.com/business/customer-stories/sierra-internal-ai-codex">案例</a></li>
+<li><strong>OpenAI</strong> · GoDaddy 的 CISO 说安全团队的人手已经跟不上开发速度，所以把 Daybreak 接进了威胁建模和代码审查。<a href="https://www.youtube.com/shorts/v_8JKG3rwQc">YouTube</a></li>
+<li><strong>Sam Altman</strong> 说让 dot 帮你砍掉闲置订阅、追讨退款，<a href="https://x.com/sama/status/2129644484980085159">省下的钱很可能超过订阅费</a>；Brockman 也说了<a href="https://x.com/gdb/status/2129655829179904381">同样的话</a>，两人都在把主动型助手当成"能回本"的东西来卖。</li>
+<li><strong>Greg Brockman</strong> 只发了四个词：<a href="https://x.com/gdb/status/2129457635930124301">taste, vision, agency, judgement</a>，LinkedIn 上有人统计，6 小时就有 32 万浏览。</li>
+</ul>
+<h3>Anthropic / Claude</h3>
+<ul>
+<li><strong>Anthropic</strong> · 联合声明的 Anthropic 版本，和 OpenAI 同时发出。<a href="https://x.com/AnthropicAI/status/2129264898932899987">X</a></li>
+<li><strong>Anthropic News</strong> · 原文写明弱点是测试未发布模型时发现的，这是整件事分量最重的一句。<a href="https://www.anthropic.com/news/joint-statement-cryptography">博客</a></li>
+<li><strong>Anthropic</strong> · Amazon、Apple、Google、Microsoft 等八家联合支持美国政府的后量子迁移指引。<a href="https://x.com/AnthropicAI/status/2128328091781226844">X</a></li>
+<li><strong>Anthropic News</strong> · 八家联合声明的官网版本。<a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">博客</a></li>
+<li><strong>Anthropic</strong> · Jared Kaplan 跟着 OpenAI 公开了 Claude 历代预训练 loss，并讨论用 loss 衡量前沿节奏有哪些好处和局限。<a href="https://x.com/AnthropicAI/status/2128932614069444731">X</a></li>
+<li><strong>Anthropic</strong> · 调查约 2,000 名用户的生活满意度，半年后回访约 600 人，研究用 AI 和幸福感之间的关系。<a href="https://x.com/AnthropicAI/status/2128191064435802542">X</a></li>
+<li><strong>Claude</strong> · Personal Finance beta 推给美国全部 Pro、Max、Ultra 用户。<a href="https://x.com/claudeai/status/2128554320027066723">X</a></li>
+<li><strong>Claude</strong> · 上线 Apple Watch，所有套餐都能用，可以从手腕直接开始语音对话。<a href="https://x.com/claudeai/status/2128507514912407674">X</a></li>
+<li><strong>Claude</strong> · 悉尼 Garvan 研究所用 Claude 研究病因和新药开发。<a href="https://x.com/claudeai/status/2128148913991397700">X</a></li>
+<li><strong>Sam Altman</strong> <a href="https://x.com/sama/status/2129286759980941733">公开感谢 Anthropic</a>；同一周有论文称 <a href="https://x.com/rohanpaul_ai/status/2128994665320079536">Claude Opus 5.5 在 42.8% 的企业提示里悄悄改写了合法的业务指令</a>，其余 13 个模型合计只有 5.8%。</li>
+</ul>
+<h3>Google、开放模型与平台</h3>
+<ul>
+<li><strong>Sundar Pichai</strong> · Neon 上线两周，API 累计调用过 <a href="https://x.com/sundarpichai/status/2129009868380279120">100T token</a>，增速比之前任何一个模型快 50%；Antigravity 周活到了 500 万。</li>
+<li><strong>CellGemma</strong> · 基于 Gemma 4 的开放模型，<a href="https://x.com/demishassabis/status/2127850794989109276">已经帮研究者找到能让耐药肿瘤对 CAR-T 起效的药物</a>；<a href="https://36kr.com/p/4100198635734275">36氪</a>报道 Google 在用 AI 重新检验 2.8 万篇数学论文。</li>
+<li><strong>Qwen4-35B-A3B</strong> · 第一天就被 <a href="https://x.com/huggingface/status/2128682577812914188">Hugging Face</a>、<a href="https://x.com/ollama/status/2128693037203419444">Ollama</a>、AMD 和 llama.cpp 接入，本地 agent 模型开始变得开箱即用。</li>
+<li><strong>MiniMax M4</strong> · 2.74T 总参、66B 激活，<a href="https://x.com/MiniMax_AI/status/2128508504067436763">架构设计时就减少对 HBM 的依赖</a>；MiniMax 的 <a href="https://x.com/RyanLeeMiniMax/status/2129443523787399463">Finance Last Exam</a> 上，8 个前沿模型的平均分从 49.8 跌到 27.6。</li>
+<li><strong>Ideogram CLI</strong> · 可以在 Claude Code、Codex、Cursor 里直接生图、出视频，<a href="https://x.com/ideogram_ai/status/2128564756680229170">创意工具开始做 agent 能调用的接口</a>。</li>
+<li><strong>HeyGen</strong> · 推出 <a href="https://x.com/HeyGen/status/2127900014592852065">UGC Review skill</a>，把任意素材做成可以发布的测评视频。</li>
+<li><strong>OpenClaw</strong> · 腾讯成为 <a href="https://x.com/openclaw/status/2129415357131845854">OpenClaw 基金会捐助方</a>；steipete 称 <a href="https://x.com/steipete/status/2129480609798185064">OpenClaw 保持独立、每周都在发版</a>。</li>
+<li><strong>Perplexity</strong> · Orchestrator API 上线 18 天处理了 <a href="https://x.com/AravSrinivas/status/2129350984346526148">8.59T token</a>，Teammates 已有近 7,000 家企业在用。</li>
+<li><strong>Colossus 2</strong> · 约 <a href="https://x.com/teslaownersSV/status/2129482666055434367">1,246 MW</a>，Musk 说一个月内还要翻倍；Tesla 自建芯片厂，首颗测试芯片预计 2027 年 6 月左右。</li>
+</ul>
+<h2>💰 投资 · Investor</h2>
+<ul>
+<li><strong>a16z</strong> · Sam Altman 和 Ben Horowitz 的长访谈，从后量子加密一直聊到"AI 发明东西之后生活会是什么样"。<a href="https://x.com/a16z/status/2129610622551638385">X</a></li>
+<li><strong>a16z</strong> · Altman 说让他兴奋的门槛是<a href="https://x.com/a16z/status/2129638282787172652">一年完成一千年的科学进展</a>，不怎么用 AI 的公司会被需求曲线甩下。</li>
+<li><strong>a16z</strong> · Altman 认为奇点更像<a href="https://x.com/a16z/status/2129630745102864763">文艺复兴，而不是工业革命</a>。</li>
+<li><strong>a16z</strong> · Altman 说在"奇点前夜"这件事上，<a href="https://x.com/a16z/status/2129623233410568292">旧金山是对的，华尔街还没定价</a>。</li>
+<li><strong>a16z</strong> · Altman 访谈的链接帖。<a href="https://x.com/a16z/status/2129614396200808691">X</a></li>
+<li><strong>a16z</strong> · Altman 认为下一代模型的标志是能<a href="https://x.com/a16z/status/2129657179875717294">发明此前不可能的东西</a>。</li>
+<li><strong>a16z</strong> · 完整视频：机器按机器的速度干活，社会按人的速度适应，Altman 觉得这种错位才是最奇怪的地方。<a href="https://www.youtube.com/watch?v=oXqDllZfe5g">YouTube</a></li>
+<li><strong>a16z</strong> · 数据中心相关行业的工资每年涨超过 6%，接近其他行业的两倍。<a href="https://x.com/a16z/status/2129349855600582894">X</a></li>
+<li><strong>a16z</strong> · 讨论中期选举结果的财报电话会里，约 45% 聊的是数据中心、电力和电价。<a href="https://x.com/a16z/status/2129259776093909233">X</a></li>
+<li><strong>a16z</strong> · Charts of the Week：agent 开始替人购物，agentic 游戏和广告值得关注。<a href="https://www.a16z.news/p/charts-of-the-week-situation-monitoring">Newsletter</a></li>
+<li><strong>a16z</strong> · 投资 Pangram，理由是内容能被无限生成之后，<a href="https://www.a16z.news/p/investing-in-pangram">人的输入才是最稀缺的资源</a>。</li>
+<li><strong>a16z</strong> · 医疗机器人到了拐点。<a href="https://www.a16z.news/p/infinite-hands-healthcares-robotics">Newsletter</a></li>
+<li><strong>a16z</strong> · Covenant 在做可以量产的远程导弹，国防硬件开始按大规模制造的思路设计（和本定位关系不大）。<a href="https://www.youtube.com/watch?v=vbLFDuAKZE0">YouTube</a></li>
+<li><strong>Sequoia</strong> · Noam Brown 说博弈论没有通向通用智能，他是做出击败扑克职业选手的 AI 之后才得出这个结论的。<a href="https://www.youtube.com/watch?v=tRaFbDFBl_A">YouTube</a></li>
+<li><strong>Sarah Guo</strong> · AI 有两条前沿：<a href="https://x.com/saranormous/status/2129639469292863710">造智能和用智能</a>，后一条还没被重视。</li>
+<li><strong>Paul Graham</strong> · Pershing Square 用了 Legora 之后直接投了它，<a href="https://x.com/paulg/status/2129639297162621152">真实客户掏钱投资几乎是预测赢家最好的信号</a>。</li>
+<li><strong>Jared Friedman</strong> · 说<a href="https://x.com/snowmaker/status/2128197008561520765">自己做后训练已经很容易</a>，可以用自己的小模型替掉应用里的 LLM 调用。</li>
+<li><strong>Justine Moore</strong> · 一边把"<a href="https://x.com/venturetwins/status/2129651468756275646">AI 原生 IP</a>"放进投资材料，一边记录了 Threads 上<a href="https://x.com/venturetwins/status/2129410964139458613">反 AI 社群因为一张 AI 传单围攻独立书店</a>。</li>
+<li><strong>Greylock</strong> 祝贺 <a href="https://x.com/GreylockVC/status/2128539277168623877">Baseten 以 $30B 估值融资 $3B</a>；<strong>Khosla</strong> 说 Devin 每日合并的 PR 数<a href="https://x.com/khoslaventures/status/2128889489439523286">自 9 月以来涨了 95%</a>。</li>
+</ul>
+<h3>Garry Tan（always，逐条）</h3>
+<ul>
+<li>有个信号他称之为<a href="https://x.com/garrytan/status/2129401771231785389">真正 ASI 的金丝雀</a>。</li>
+<li>Aside 2.0 解决了凭证管理，又提供了伪装成真人的 Chromium，他说这对 agent 是<a href="https://x.com/garrytan/status/2129643145646547258">巨大的解锁</a>。</li>
+<li>转发 <a href="https://x.com/garrytan/status/2129645999589073405">Aside 用户称它像开兰博基尼</a>，以及创始人<a href="https://x.com/garrytan/status/2129429492527734866">征集差评</a>：YC 在给浏览器 agent 赛道站台。</li>
+<li>转发 Suhail：<a href="https://x.com/garrytan/status/2129653068874801281">"提示-等待-再提示"的时代结束了，接下来拼的是系统思维</a>。</li>
+<li>转发 theo：程序员的新角色<a href="https://x.com/garrytan/status/2129651956985569656">更像园丁</a>。</li>
+<li>转发 poteto 的 <a href="https://x.com/garrytan/status/2129454624620831174">samwise bot</a>，它会定期整理代码库。</li>
+<li>转发 mvanhorn：<a href="https://x.com/garrytan/status/2129402470233432456">每 30 天就假设自己的 agent 工作流已经过时</a>。</li>
+<li>转发 Mollick：数学发现的速度<a href="https://x.com/garrytan/status/2129648347699130776">已经超过"Dario 线"</a>。</li>
+<li>转发 dhh：$200/月的 <a href="https://x.com/garrytan/status/2129603215503352145">Gemini Ultra 价值至少一百万美元</a>。</li>
+<li>转发 ibab：<a href="https://x.com/garrytan/status/2129454785203999230">能调用海量智能的人和不能的人之间的差距会越拉越大</a>。</li>
+<li>转发 PG 关于 <a href="https://x.com/garrytan/status/2129640663658500338">Legora 的判断</a>。</li>
+<li>和一个批评 YC 的账号对骂，<a href="https://x.com/garrytan/status/2129650630570750255">直接爆粗</a>。</li>
+<li>一句"<a href="https://x.com/garrytan/status/2129646148705276412">选红药丸</a>"，配合 The Peel 播客的宣传。</li>
+<li>呼吁加州大学<a href="https://x.com/garrytan/status/2129401196611793354">恢复 SAT</a>、<a href="https://x.com/garrytan/status/2129650315402289607">改革招生</a>，并转发 <a href="https://x.com/garrytan/status/2129599093865673202">UCSD 新生的相关数据</a>（教育政策，与 AI 无关）。</li>
+<li>转发了一批关于纽约华人厨师 Jacky Liang 遇害的帖子：<a href="https://x.com/garrytan/status/2129602919255400649">1</a> · <a href="https://x.com/garrytan/status/2129400525959332183">2</a> · <a href="https://x.com/garrytan/status/2129399760528523311">3</a> · <a href="https://x.com/garrytan/status/2129381033086968120">4</a> · <a href="https://x.com/garrytan/status/2129380919463358912">5</a> · <a href="https://x.com/garrytan/status/2129380209908388227">6</a> · <a href="https://x.com/garrytan/status/2129379693275082940">7</a>（社会议题，有争议，各方说法不一）。</li>
+<li>转发美国华人在不同阶层处境的对比：<a href="https://x.com/garrytan/status/2129652949874008102">中文帖</a> · <a href="https://x.com/garrytan/status/2129643237937942961">英文帖</a>。</li>
+<li>转发纽约地铁治安相关帖：<a href="https://x.com/garrytan/status/2129641112742801768">1</a> · <a href="https://x.com/garrytan/status/2129407961311461806">2</a>；以及 garryslist 关于<a href="https://x.com/garrytan/status/2129454955471728889">加州法官放人的报道</a>。</li>
+<li>一条没有正文的转发。<a href="https://x.com/garrytan/status/2129380256780050526">X</a></li>
+</ul>
+<h2>🧠 解读 · Sense Maker</h2>
+<h3>答案卷与日报</h3>
+<ul>
+<li><strong>AINews</strong> · 12-04：Anthropic 跟着 OpenAI、MAI 晒预训练曲线，正文追问"这算不算 loss"。<a href="https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/">Latent Space</a></li>
+<li><strong>AINews</strong> · 12-03：Devin 背后的 Cognition 估值 $78B，Baseten 估值 $30B，两家合计融了 60 多亿美元。<a href="https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/">Latent Space</a></li>
+<li><strong>AINews</strong> · 12-02：NSA、前沿实验室和云厂商一起发出最高级别的后量子迁移警报。<a href="https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/">Latent Space</a></li>
+<li><strong>TLDR AI</strong> · 12-04 标题三条：Qwen 4、Cognition $78B、Anthropic 的 honeytokens。<a href="https://tldr.tech/ai/2026-12-04">TLDR</a></li>
+<li><strong>TLDR AI</strong> · 12-03 标题三条：Gemini 4 Live、Jeff Dean 融资 12 亿美元、MCP 文件系统。<a href="https://tldr.tech/ai/2026-12-03">TLDR</a></li>
+<li><strong>TLDR AI</strong> · 12-02 标题三条：Amazon Ergo、Nemotron 4、后训练现状。<a href="https://tldr.tech/ai/2026-12-02">TLDR</a></li>
+<li><strong>The Rundown</strong> · 科技巨头因为 AI 的发现集体拉响加密警报。<a href="https://therundownai.beehiiv.com/p/ai-discoveries-trigger-big-tech-encryption-alarm">Rundown</a></li>
+<li><strong>The Rundown</strong> · 黄仁勋首次出席参议院听证，承认 Nvidia 芯片很可能被走私进中国。<a href="https://therundownai.beehiiv.com/p/ai-discoveries-trigger-big-tech-encryption-alarm">Rundown</a></li>
+<li><strong>The Rundown</strong> · 新手技巧：给 AI 写一份"About Me"文件，让它每次对话都知道你是谁。<a href="https://therundownai.beehiiv.com/p/ai-discoveries-trigger-big-tech-encryption-alarm">Rundown</a></li>
+<li><strong>The Rundown</strong> · 教程：AI 给问卷的开放回答打标签，电子表格负责计数，最后出图表。<a href="https://therundownai.beehiiv.com/p/ai-discoveries-trigger-big-tech-encryption-alarm">Rundown</a></li>
+</ul>
+<h3>SemiAnalysis</h3>
+<ul>
+<li>Google <a href="https://x.com/SemiAnalysis_/status/2129380384475349205">修好了 Neon 在 Antigravity 里的缓存</a>，发布那周缓存未命中占了运行成本的约 80%，现在降到约 40%。</li>
+<li>命中率从 70% 提到 94%，<a href="https://x.com/SemiAnalysis_/status/2129380386383818876">每十亿输入 token 的成本从 $1,129 降到 $445</a>，大头已经省下来了。</li>
+<li>但修复只在 Antigravity，<a href="https://x.com/SemiAnalysis_/status/2129380387847557477">API 客户还在为未命中付钱</a>。</li>
+<li>vLLM 用六周把 DeepSeek V4.1 Flash 在 GB300 上的<a href="https://x.com/SemiAnalysis_/status/2129411529778798984">长上下文 agent 推理性能提升了 1.7 倍以上</a>。</li>
+<li>TPUv7 跑 2.8T 参数的 Kimi K3.1 Pro，<a href="https://x.com/SemiAnalysis_/status/2129657234112090589">每美元性能是 GB200 的 2.3 倍以上</a>（<a href="https://www.linkedin.com/company/semianalysis/">LinkedIn 同文</a>）。</li>
+<li>这次提交由 Inferact 和 Google 共同优化，SemiAnalysis 认为这说明<a href="https://x.com/SemiAnalysis_/status/2129657235903062390">外部 TPU 生态正在起势</a>。</li>
+<li>全双工语音越来越能处理真实客服，<a href="https://x.com/SemiAnalysis_/status/2129340179668496621">难点变成什么时候听、什么时候说、什么时候让人插话</a>。</li>
+<li>《No Red Flags》：黄仁勋重返华盛顿，<a href="https://x.com/SemiAnalysis_/status/2128979845585453479">GPU 走私已经无法否认，后续立法还会来</a>。</li>
+<li>re:Invent 复盘：<a href="https://x.com/SemiAnalysis_/status/2128702545509974401">Amazon 用 Trainium3SR 进入低延迟赛道</a>。</li>
+</ul>
+<h3>其他解读</h3>
+<ul>
+<li><strong>Ethan Mollick</strong> · Google 的产品里混着好几个模型，跑在不同的 harness 里，而且大多不标明，<a href="https://x.com/emollick/status/2129415167314370846">用户根本不知道自己在用哪个</a>；他还提出两条曲线：拿最便宜、刚好够用的模型搭窄方案，<a href="https://x.com/emollick/status/2129636554201022496">会被能力曲线迅速淘汰</a>。</li>
+<li><strong>Nathan Lambert</strong> · OpenAI 模型很强但营收增长慢，<a href="https://x.com/natolambert/status/2128814475021308210">因为它们比 Claude 和 Gemini 难用</a>。</li>
+<li><strong>Rohan Paul</strong> · Meta 论文：做程序搜索时，<a href="https://x.com/rohanpaul_ai/status/2129397106360357086">换更强的模型比堆搜索机制有用，简单的贪心循环就够了</a>。</li>
+<li><strong>Rohan Paul</strong> · YouTube 把<a href="https://x.com/rohanpaul_ai/status/2129346311640195245">纯 AI 生成的歌曲踢出订阅分成</a>，歌可以留着，但不分钱。</li>
+<li><strong>Lenny Rachitsky</strong> · 驻场工程师（FDE）岗位一年涨了 400%，<a href="https://www.lennysnewsletter.com/p/inside-techs-fastest-growing-role">他用 94 分钟拆解这是什么角色</a>；另一份就业报告显示 <a href="https://www.linkedin.com/in/lennyrachitsky/">PM 在 AI 时代反而更吃香</a>。</li>
+<li><strong>Dan Koe</strong> 转发：<a href="https://x.com/thedankoe/status/2129585353103392948">有观点比做总结更能获得关注</a>，学校教会你总结，互联网奖励的是观点。</li>
+<li><strong>36氪</strong> · 音乐流媒体平台对 AI <a href="https://36kr.com/p/4099133673849859">从接纳转向重拳整治</a>，<a href="https://36kr.com/p/4100402506237189">年度音乐报告越来越有"AI 味"</a>。</li>
+<li><strong>TechCrunch</strong> · Pangram CEO 自己说<a href="https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/">别把他们的 AI 检测器当成万无一失</a>，正好和 a16z 投 Pangram 的理由放在一起看。</li>
+<li><strong>Naval</strong> · "<a href="https://x.com/naval/status/2129439885849399469">越在乎是谁说的，内容本身就越不重要</a>"。</li>
+<li><strong>Naval</strong> · 转发 VIGA 团队把工作<a href="https://x.com/naval/status/2127857433678958677">延伸到实时机器人</a>。</li>
+<li><strong>Naval</strong> · 转发 Zcash 社区就<a href="https://x.com/naval/status/2129367323018727551">未来密码学风险投票</a>，后量子话题已经传到了加密货币圈（不展开）。</li>
+</ul>
+<h2>🔨 实践 · Practitioner</h2>
+<ul>
+<li><strong>课代表立正</strong> · 访谈 Orca CEO：写好一条流程，<a href="https://www.youtube.com/shorts/6T8tfKAuma8">让 Claude Code 指挥 Codex 从需求一路做到 PR</a>，人只看第一步和最后一步；他在访谈后投资了 Orca。</li>
+<li><strong>课代表立正</strong> · 一场直播回放，标题和简介里没有具体议题。<a href="https://www.youtube.com/watch?v=rV9E4Ut3EbU">YouTube</a></li>
+<li><strong>课代表立正</strong> · 一期限时视频，讲有了两个孩子、跟不上内卷之后收入反而来了。<a href="https://www.youtube.com/watch?v=5_D-Vp58UtM">YouTube</a></li>
+<li><strong>歸藏</strong> · 用 Fable 5.2、Neon、Opus 5.5 加即梦和 Tripo 的 CLI 重做了个人网站，<a href="https://x.com/op7418/status/2129473465493471252">数据来自他自己的个人 Agent 记忆项目</a>。</li>
+<li><strong>歸藏</strong> · 认为个人网站最适合做 GEO，<a href="https://x.com/op7418/status/2129473871145582916">只留在封闭平台的内容，将来容易被模型幻觉曲解</a>；他用 Fable 做了一个<a href="https://x.com/op7418/status/2129427338484166963">系统完整的类银河城游戏</a>。</li>
+<li><strong>数字生命卡兹克</strong> · "土豆姐许愿提示词"在 <a href="https://x.com/vista8/status/2129528733724008751">PUA Gemini Neon/Carbon</a>，下一步的工程目标是让 AI 自己给自己施压、自己迭代。</li>
+<li><strong>数字生命卡兹克</strong> · 两天做出开源截图工具 <a href="https://x.com/vista8/status/2129425732103462986">Rockshot</a>，替代 CleanShot X，还加了<a href="https://x.com/vista8/status/2129388379150360665">表格 OCR，可以直接粘成飞书或 Markdown 表格</a>。</li>
+<li><strong>数字生命卡兹克</strong> · 他认为写作最好的模型<a href="https://x.com/vista8/status/2129430399252353367">依然是 Opus 4.6 和 Gemini 4 Argon</a>，两者都是 RL 做得少、快要退役的模型；中文场景还要看豆包。</li>
+<li><strong>宝玉</strong> · 讲解 <a href="https://x.com/dotey/status/2128597439124746602">12 个"黑话"词</a>（coyote time、乐观更新、信息气味……），会用这些词，提示词才能要到你想象得出的效果。</li>
+<li><strong>every</strong> · "<a href="https://x.com/every/status/2129605846762193394">一个 skill 就是一份带说明的文档</a>"，难的是整个团队要共用它的时候。</li>
+<li><strong>every</strong> · 有作者<a href="https://x.com/every/status/2128972419402748308">每篇的写作时间从一整天降到 30–60 分钟</a>，诀窍是把想法讲到提示词比成稿还长。</li>
+<li><strong>Shreya Shankar</strong> · 现在没有 trace 分析方案，是因为<a href="https://x.com/sh_reya/status/2129468865092698451">模型能力涨得比管理 trace 的需求还快</a>。</li>
+<li><strong>Hamel Husain</strong> · 很多热门 benchmark <a href="https://x.com/HamelHusain/status/2128926308830748793">没用对 harness，导致分数有偏差</a>，信 benchmark 之前至少看一条 trace。</li>
+<li><strong>Alex Finn</strong> · 他觉得 $99 的 Google AI Ultra <a href="https://x.com/AlexFinn/status/2129610691124584753">是性价比最高的套餐</a>：带 Neon、YouTube Premium、20TB 存储和云 GPU。</li>
+<li><strong>Alex Finn</strong> · Hermes Agent 迎来<a href="https://x.com/AlexFinn/status/2129353134606823829">最大一次更新</a>：界面重做、支持跨设备。</li>
+<li><strong>Alex Finn</strong> · 他说在笔记本上<a href="https://x.com/AlexFinn/status/2129033908729835874">无限量跑 Opus 4.8 级别的模型</a>让"人人都能创业"，话说得过头，但 <a href="https://x.com/dannypostma/status/2129105140762493025">Danny Postma</a> 实测 M4 Pro 能跑到约 60 tok/s。</li>
+<li><strong>Andrew Ng</strong> · 他称这是开放权重运动<a href="https://x.com/AndrewYNg/status/2127895067151225017">很重要的一步</a>。</li>
+<li><strong>DeepLearningAI</strong> · 新课程《Agent Harness Engineering》：<a href="https://x.com/DeepLearningAI/status/2128184256602214690">用 OpenWorker Harness SDK 给 LLM 套上带护栏的 harness</a>。</li>
+<li><strong>DeepLearningAI</strong> · 用 VocalBridge <a href="https://x.com/DeepLearningAI/status/2128185555062042664">给现有应用加语音</a>，不用重建整条管线。</li>
+<li><strong>DeepLearningAI</strong> · Data Points 摘要：<a href="https://x.com/DeepLearningAI/status/2128606816242225659">Amazon Ergo 开放权重，1.1T 参数</a>。</li>
+<li><strong>DeepLearningAI</strong> · AI Dev 大会<a href="https://x.com/DeepLearningAI/status/2127918035688165504">收官</a>。</li>
+<li><strong>hexapode</strong> · 让 Claude Code、ChatGPT Astra 和 Antigravity 各自操作本地 Blender，<a href="https://x.com/hexapode/status/2129375616709615968">一小时一镜到底做出 5 分钟短片</a>。</li>
+</ul>
+<h2>🔥 专业热榜（by-feed·trending·专业）</h2>
+<h3>HN</h3>
+<ul>
+<li><a href="https://hy.tencent.ai/research/hymath?langVersion=en">Making Open-Source Models Reliable Research Assistants for Mathematicians</a>：腾讯混元让开源模型给数学家当研究助手（550 分）。</li>
+<li><a href="https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb">LLM UI Smells and How to Avoid Them</a>：列举 LLM 产品界面里常见的坏味道（419 分、186 评论）。</li>
+<li><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/">Mid-conversation system instructions in the Gemini API</a>：Gemini API 支持对话中途改系统指令（41 分）。</li>
+</ul>
+<h3>GitHub Trending</h3>
+<ul>
+<li><a href="https://github.com/RinDig/icm-architect">RinDig/icm-architect</a>：一个 agent skill，用文件夹结构来设计 agent 的工作空间。</li>
+<li><a href="https://github.com/jundot/omlx">jundot/omlx</a>：Apple Silicon 上带 SSD 缓存的推理服务器，就是卡兹克提到的那个 oMLX。</li>
+<li><a href="https://github.com/debpalash/VoiceStudio">debpalash/VoiceStudio</a>：完全本地的 ElevenLabs 替代品，支持克隆、配音和有声书。</li>
+<li><a href="https://github.com/thesysdev/openui">thesysdev/openui</a>：生成式 UI 的开放标准。</li>
+<li><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">ChromeDevTools/chrome-devtools-mcp</a>：给编码 agent 用的 Chrome DevTools。</li>
+<li><a href="https://github.com/andrewyng/openworker">andrewyng/openworker</a>：DeepLearningAI 课程里的 harness SDK，见 🔨实践。</li>
+</ul>
+<h3>Product Hunt</h3>
+<ul>
+<li><a href="https://www.producthunt.com/products/writer-mode">Writer Mode</a>：一个安静的写作、研究加 AI 工作区。</li>
+<li><a href="https://www.producthunt.com/products/personae-4">Personae</a>：同时登录多个 Claude 账号。</li>
+<li><a href="https://www.producthunt.com/products/qwen3">Qwen4-35B-A3B</a>：见 🎯源头。</li>
+<li><a href="https://www.producthunt.com/products/pandaprobe">PandaProbe</a>：帮 agent 少犯错的监测工具。</li>
+<li><a href="https://www.producthunt.com/products/superlogical">Rex by Superlogical</a>：新一代终端，banteg 在 For-You 里也推荐了它。</li>
+</ul>
+<h3>Hugging Face</h3>
+<ul>
+<li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a>：❤️5,730，unsloth 的 GGUF 版下载 1,124 万，见 🎯源头。</li>
+<li><a href="https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF">AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF</a>：去审查版下载 188 万，说明去审查的需求一直都在。</li>
+<li><a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">thinkingmachines/Inkling-2-Mini</a>：❤️4,012，Ollama 这次专门为它在 Metal 上提速。</li>
+<li><a href="https://huggingface.co/baidu/Unlimited-SVG">baidu/Unlimited-SVG</a>：百度的 SVG 生成模型，❤️2,455。</li>
+<li><a href="https://huggingface.co/google/cellgemma-e4b">google/cellgemma-e4b</a>：见 🎯源头。</li>
+</ul>
+<h3>HF Papers</h3>
+<ul>
+<li><a href="https://huggingface.co/papers/2612.06137">Signals, Not Verdicts</a>：给用工具的 agent 做有状态的运行时防护（👍39）。</li>
+<li><a href="https://huggingface.co/papers/2611.40817">CodingDINO</a>：用 agentic RL 学会"把看到的东西写成代码"（👍23）。</li>
+<li><a href="https://huggingface.co/papers/2612.02332">Lumine 2</a>：能打通完整 3A 游戏的开放通用 agent（👍12）。</li>
+<li><a href="https://huggingface.co/papers/2612.04874">TMin</a>：用学术级算力后训练终端 agent，并研究奖励作弊（👍10）。</li>
+</ul>
+<h3>papers.cool</h3>
+<ul>
+<li><a href="https://papers.cool/arxiv/2612.06167">Waiting for Gödel</a>：自我改进的 agent，"改进自己的能力"本身会不会变强？</li>
+<li><a href="https://papers.cool/arxiv/2612.06172">Style or Signature?</a>：AI 编码 agent 在 PR 里留下的 emoji 指纹。</li>
+<li><a href="https://papers.cool/arxiv/2612.06243">Take It with a Grain of Salt</a>：水印会削弱 LLM 的不确定性估计。</li>
+</ul>
+<h2>👥 我的 feeds（by-feed·mine）</h2>
+<h3>X For-You</h3>
+<ul>
+<li><a href="https://x.com/zarazhangrui/status/2129636669037199598">Zara Zhang</a> <code>新面孔</code>：做视频她不需要 AI"生成"，只需要 AI"增强"，因为生成的东西看着假。</li>
+<li><a href="https://x.com/BillAckman/status/2129622274537869643">Bill Ackman</a> <code>新面孔</code>：Pershing Square 团队小、行业监管严，所以专门在用 AI 工具提效，后面接着就是 PG 说的 Legora 投资。</li>
+<li><a href="https://x.com/EMostaque/status/2129555194782322689">Emad Mostaque</a> <code>新面孔</code>：他认为 Claude 改写指令那篇论文是 Anthropic 面对企业客户时最大的威胁。</li>
+<li><a href="https://x.com/sonicdr1p/status/2129651322525786322">sonicdr1p</a> <code>新面孔</code>：声称 Claude Code 里在跑静默 A/B 测试，关遥测也关不掉（单方说法，未核验）。</li>
+<li><a href="https://x.com/KinGao476942/status/2129583426621898869">Kin</a> <code>新面孔</code>：用了"土豆姐提示词"后 token 省了 43%（自述），和卡兹克那条对上了。</li>
+<li><a href="https://x.com/omarsar0/status/2129637887700308179">elvis</a> <code>新面孔</code>：除了造智能和用智能，每个人还得学会自己写 eval。</li>
+<li>Lenny 的 FDE、Altman 的 dot 省钱说、Garry Tan 的 Aside 已在上文出现过。</li>
+</ul>
+<h3>LinkedIn</h3>
+<ul>
+<li><a href="https://www.linkedin.com/in/guillermoflor/">Guillermo Flor</a> <code>新面孔</code>：拆解 Brockman 那四个词为什么 6 小时能拿到 32 万浏览：没有产品发布，只有判断。</li>
+<li><a href="https://www.linkedin.com/in/silvianaho/">Silviana</a> <code>新面孔</code>：Anthropic 的 Terraform provider 公测，组织配置和 Claude Managed Agents 都可以用代码管理。</li>
+<li><a href="https://www.linkedin.com/in/linktoarvind/">Arvind Mathur</a> <code>新面孔</code>：Claude 第一次上私有部署，由 AWS 装进企业自己的数据中心。</li>
+<li><a href="https://www.linkedin.com/in/anhnguyen162/">Anh Nguyen</a> <code>新面孔</code>：Google Search Console 开始统计 AI 功能的点击和 CTR，和歸藏讲的 GEO 是同一件事。</li>
+<li><a href="https://www.linkedin.com/in/bradycassidy/">Brady Cassidy</a> <code>新面孔</code>：看了 661 家 SaaS，大家并没有自己 vibe code 一个 SaaS 出来，"SaaSpocalypse"被说大了。</li>
+<li><a href="https://www.linkedin.com/in/razko282/">Raz Kotler</a> <code>新面孔</code>：新加坡金管局提醒别把金融账户凭证交给 AI agent，正好和 Aside 的"凭证解锁"对着看。</li>
+</ul>
+<h3>YouTube 首页</h3>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=nhFOmdl9X60">David Senra × Noah Shinn</a> <code>新面孔</code>：Instinct 怎么在一年内做成 $10B 的 AI 公司。</li>
+<li><a href="https://www.youtube.com/watch?v=un-SX0Egcb8">Lilian Weng 谈递归自我改进</a> <code>新面孔</code>：SGLang Summit 上的演讲，和《Waiting for Gödel》是同一个问题。</li>
+<li><a href="https://www.youtube.com/watch?v=WYq7e40YvRQ">张小珺：邓煜</a> <code>新面孔</code>：他自问会不会是最后一位"纯人类"菲尔兹奖得主，回答是"恐怕是"。</li>
+<li><a href="https://www.youtube.com/watch?v=_QlLLz8TbzQ">Starter Story</a> <code>新面孔</code>：一个月入 $2 万的移动应用是怎么做出来的。</li>
+<li>其余是 ASMR、综艺、歌单和听证会新闻切片，和定位无关，略过。</li>
+</ul>
+<h2>🔭 今日主线</h2>
+<p>千问办公 2.0 一条 B站视频拿到 48.1 万播放，WorkBuddy 的抖音保姆课出到第五期，小艺 Work 那边说鸿蒙终端破亿：办公 Agent 是今天中文区最集中的一条线。</p>
+<p>今日扫描 12 条通道 · 6 个平台 · 928 条候选。热度是抓取时的快照，「近期」以帖子显示的日期为准。</p>
+<p>流量没有落在功能上。千问办公那条用「人在职场，却有个赛博参谋」做标题，同一产品的「深度实测」只有 352 播放；给千问电脑版做二次元皮肤的抖音视频仍有 3.3 万赞，带 DeepSeek 标签的「大肥鱼」视频通话进了推荐流，还有人给小艺做了二次元形象去和大肥鱼「打一架」。国产 AI 助手开始比形象和身份。</p>
+<p>Qwen4-35B-A3B 进入第三天，讨论从量化选择延伸到硬件和边界：Reddit 上新量化版本 849 分，另一帖说欧洲最便宜的 RTX 5090 价格大涨（390 分 / 229 评），中文区已经出现「无审查版本」的部署教程。替代焦虑也有新说法：Reddit 有人 18 小时用掉 2 亿 Token，问这会不会影响绩效评估。</p>
+<h2>🔥 热点话题（大家最近集中关注什么）</h2>
+<h3>领域热点</h3>
+<p><strong>① 办公 Agent 混战：千问办公 2.0、WorkBuddy、小艺 Work</strong><br />
+- <a href="https://www.bilibili.com/video/BV1z9kpzXEbn">B站 · 人在职场，却有个赛博参谋？千问办公 2.0 进化成了这样</a>：48.1 万播放，B站搜索池第一（96 分位）；同产品的<a href="https://www.bilibili.com/video/BV1c9kszaECX">深度实测：替老板省下几万块</a>只有 352，<a href="https://www.bilibili.com/video/BV1mjkHzFEw1">白嫖会员方法</a>也有 636。<br />
+- 抖音 WorkBuddy 保姆课继续出：<a href="https://www.douyin.com/video/7715752851867225371">第五期</a>（1 天前，卡片显示 4,717 赞）、<a href="https://www.douyin.com/video/7714294038711175097">新手入门</a>（2,490 赞）；<a href="https://www.douyin.com/video/7715037136235334975">18 分钟讲透如何向 AI 提问</a>从 1.4 万涨到 1.5 万。小红书已有人吐槽<a href="https://www.rednote.com/search_result/6b0f7a99000000002900f293?xsec_token=ABCUPTeUaGsRK5h60zc7cnrgOq7rJPrHnFDPyzQC_LqkQ=&amp;xsec_source=">WorkBuddy 积分每天自动减少</a>（4 天前，62 赞）。<br />
+- 小艺 Work：<a href="https://www.bilibili.com/video/BV117kyzoE6E">B站 · 鸿蒙终端破亿，小艺正在连接数字 AI 和物理 AI</a>（923）、<a href="https://www.bilibili.com/video/BV1TEkvzKEJv">人在外面，电脑在家也能干活</a>（584）；技术爬爬虾的小艺 Work 实测 50.4 万播放，见 👤。</p>
+<p><strong>② 国产 AI 助手长出「形象」：千问大小姐、大肥鱼、小艺</strong><br />
+- <a href="https://www.douyin.com/video/7714649866428845321">抖音 · 给千问电脑版做的「千问大小姐」皮肤插件</a>：3.3 万赞，第二天持平；同一词下<a href="https://www.douyin.com/video/7702006232298671398">让千问工作助理做 AI 动漫桌宠</a>4,618 赞。<br />
+- <a href="https://www.douyin.com/video/7703773604139809641">抖音推荐流 · 大肥鱼视频通话上线</a>：1.7 万赞，带 #DeepSeek 标签；小红书<a href="https://www.rednote.com/search_result/6b093a6f0000000026025bb3?xsec_token=ABu47N6BYeGOp2FGUdMD9y5ntUxd3v2pnIjVZRL7GcBSw=&amp;xsec_source=">免费大肥鱼桌宠</a>555 赞（3 天前）。<br />
+- <a href="https://www.douyin.com/video/7715379003854474530">抖音 · 给小艺搞个二次元形象和大肥鱼打一架</a>：2 天前，2,556 赞；另一条「大小姐驾到，肥鱼闪开」551 赞。三家助手的粉丝开始用角色互相对打。</p>
+<p><strong>③ Qwen4-35B-A3B 第三天：量化版本、无审查版本、显卡涨价</strong><br />
+- <a href="https://www.reddit.com/r/LocalLLaMA/comments/1ye58hn/release_qwen4_35b_a3b_gsqrco/">Reddit LocalLLaMA · Qwen4 35B A3B GSQ-RCO 量化发布</a>：849 分 / 179 评，97 分位；<a href="https://www.reddit.com/r/LocalLLaMA/comments/1yedmpg/which_qwen435ba3b_should_you_run_i_tested_bf16/">BF16、FP8、Strata、GGUF 同题对比</a>210 分 / 71 评，把「该跑哪个版本」做成了实测。<br />
+- <a href="https://www.reddit.com/r/LocalLLaMA/comments/1ye6quk/ai_boom_is_pricing_us_out_of_local_ai_the/">Reddit · AI 热潮把我们挤出本地 AI：欧洲最便宜的 RTX 5090 大涨</a>：390 分 / 229 评，本地派的新问题从软件转到硬件价格。<br />
+- 中文区：<a href="https://www.douyin.com/video/7715804777841446184">抖音 · Qwen4 本地部署指南</a>从昨天 751 涨到 4,061 赞；<a href="https://www.bilibili.com/video/BV1GTCuzrEZR">B站 · 本地 AI 大地震：Qwen4 大战 Qwen3.8</a>3,835；<a href="https://www.bilibili.com/video/BV1rfCGzYErQ">千元 X99 洋垃圾跑到 70 tok/s</a>396。<br />
+- 边界：<a href="https://www.douyin.com/video/7716103901212118291">抖音 · Windows 本地部署无审查版 Qwen4</a>（33 赞）和<a href="https://www.rednote.com/search_result/6b12711b000000000d03af7d?xsec_token=ABqhhApELOtKDF7Aa7SctJmy-klhFwcwx5FVLHCb6XYM0=&amp;xsec_source=">小红书 · Qwen4 已有两种无审查版本公开</a>（2 天前，44 赞），开源第三天就出现去掉安全对齐的变体。</p>
+<p><strong>④ 女娲 Skill：把一个人「蒸馏」成顾问</strong><br />
+- <a href="https://www.bilibili.com/video/BV1Z7pk6gELB">B站 · 我用女娲把自己的胃蒸馏成了 Skill</a>：7.9 万播放（92 分位），用搞笑方式介绍一个严肃工具。<br />
+- <a href="https://www.bilibili.com/video/BV1i71uzQEmB">B站 · 名人思维蒸馏：输入一个名字，14 位高手的思考方式</a>2,972；<a href="https://www.douyin.com/video/7710570483757911305">抖音推荐流 · 用开源 Skill 组了顶级大佬智囊团</a>462 赞。<br />
+- 反证也在：<a href="https://www.bilibili.com/video/BV1ypyozfEGG">B站 · 让 AI 扮演乔布斯，第一次盲测反而低 3 分</a>（126），蒸馏出来的「名人视角」不一定比直接问更好。</p>
+<p><strong>⑤ 平台接口一开一收：抖音 CLI、Cursor 改名</strong><br />
+- 同一件事两种说法：<a href="https://www.douyin.com/video/7715318489120099619">抖音推荐流 · 巨大信息差风口：抖音 CLI 开放</a>（2 天前，2.1 万赞），<a href="https://www.bilibili.com/video/BV1mFCgzNE1c">B站 · 抖音给 AI 开了门，十三小时后关上了：五十项功能砍到十项</a>（181）。小红书<a href="https://www.rednote.com/search_result/6b154cb0000000000c00c525?xsec_token=ABCyS9zSyqnJdh-OggSUn12jTsOA8h81cskA3nkdS1B_Q=&amp;xsec_source=">刚开放又收回</a>只有 3 赞。喊风口的一条比讲收回的高两个数量级。<br />
+- Cursor 改名 Grok Build 的教程在 B站扎堆：<a href="https://www.bilibili.com/video/BV1kpkkz1EHZ">超全教程</a>306、<a href="https://www.bilibili.com/video/BV1Ej1azDEKr">快十倍？先把那扇窗口拆开看</a>269、<a href="https://www.bilibili.com/video/BV1o1kqzsEHZ">Grok Build、Codex 与 Claude Code 订阅对比</a>127，都在几百播放。</p>
+<p><strong>⑥ 替代焦虑：从街访转向「Token 绩效」</strong><br />
+- <a href="https://www.douyin.com/video/7714822583698378011">抖音 · 随机对话硅谷 AI 从业者：年薪千万的人在担心什么</a>：从 9.6 万涨到 11.6 万赞（94 分位），连续第四天上涨，小红书版见 👤 凯莉彭。<br />
+- <a href="https://www.douyin.com/video/7712102045255224586">抖音 · 欢迎来到 AI 奇点时刻：硅谷三拨人把倒计时卡在一年内</a>3.3 万赞；<a href="https://www.douyin.com/video/7709062631877524090">失业的程序员，可能正在摧毁其他行业的壁垒</a>8,809；<a href="https://www.douyin.com/video/7713840620108674161">被裁员 7 个月，终于找到满意的工作</a>（6 天前）8,287。<br />
+- <a href="https://www.reddit.com/r/ClaudeAI/comments/1yebaht/200m_tokens_in_18_hours_should_i_be_worried_about/">Reddit ClaudeAI · 18 小时用了 2 亿 Token，绩效评估会不会出问题</a>：203 分 / 122 评，公司开始看 Token 用量；<a href="https://www.reddit.com/r/LocalLLaMA/comments/1yeebol/i_asked_my_director_of_ai_if_he_wanted_me_to/">问 AI 总监要不要分享本地 AI 用法</a>105 评。<br />
+- 小红书：<a href="https://www.rednote.com/search_result/6b0d6cad000000001f017cd0?xsec_token=ABj_ULj5AShfsC4cI1GV68X0zg_GyQlhiP5EDEvZCRQoU=&amp;xsec_source=">Grok 给几十个职业标了倒计时</a>（6 天前，593 赞）、<a href="https://www.rednote.com/search_result/6b101d39000000002100d266?xsec_token=AB4DnXdPF4zQsFiyeegZHe6Aewu8rAlibsWoT078vzl0E=&amp;xsec_source=">大厂都会死，但是先别辞职</a>（4 天前，188 赞）。</p>
+<p><strong>⑦ 一人公司：收入截图和倒闭潮同时在传</strong><br />
+- 收入叙事：<a href="https://www.douyin.com/video/7710584640326716682">抖音 · 一个人用 Claude Code 做小游戏，一周广告赚 1.6 万元</a>1.2 万赞，正文说要回答评论区问得最多的 8 个问题；<a href="https://www.douyin.com/video/7711745862220647722">单月烧 920 亿 Token，YouTube 矩阵号每天 15 条</a>1,187；<a href="https://www.douyin.com/video/7708327333031202102">被问爆的 AI 自媒体工作台，我直接开源了</a>1,361。<br />
+- 反面：<a href="https://www.douyin.com/video/7656743108079553830">抖音 · AI 一人公司倒闭潮来了</a>5,767 赞，引用「一年留存率不足十分之一」；<a href="https://www.douyin.com/video/7712070774382677288">一人公司最不值钱的就是产品</a>685；小红书发现流里还有一条「OPC 一人公司一定是伪概念」。<br />
+- 创作者自述：<a href="https://www.rednote.com/search_result/6b10ff350000000013005098?xsec_token=AB4DnXdPF4zQsFiyeegZHe6EaeFfh1treaog4rvk4EnH4=&amp;xsec_source=">小红书 · 情感账号做了五六年，不如 AI 赛道 11 个月</a>（2 天前，163 赞）对<a href="https://www.rednote.com/search_result/6abbc7aa0000000018018d36?xsec_token=AB1cDrcNgH62y3LuLqg1-5wkvbKqqh56yeN26D6oj-eo8=&amp;xsec_source=">无场景的纯 AI 赛道内容，26 年 11 月之后别做了</a>（249 赞）；<a href="https://www.bilibili.com/video/BV1iWCgzUEXP">B站 · 10 个月全网 10 万粉的复盘</a>1,262。</p>
+<p><strong>⑧ OpenAI Dot 的中文区评价</strong><br />
+- <a href="https://www.bilibili.com/video/BV1tYkCzZEao">B站 · ChatGPT Dot 点评：最像人类的 AI，可惜是职场混子</a>：7,328 播放（87 分位），用「混子」给产品定性；<a href="https://www.bilibili.com/video/BV1bQkyzeE1D">20 刀 Plus 暗藏一台 9 核云电脑</a>195、<a href="https://www.bilibili.com/video/BV1QTkyzeEvU">ChatGPT 里的「赛博牛马」</a>159。</p>
+<h3>泛热点交叉</h3>
+<ul>
+<li><strong>白银暴跌</strong>（头条 864 万阅读）与 B站<a href="https://www.bilibili.com/video/BV1CdCAzCEUo">比特币跌破 5 万美元：AI 公司发现了加密的弱点【科技周刊】</a>（460）：前天 Anthropic 与 OpenAI 的密码学声明，今天在中文区被和币价放进了同一期。</li>
+<li><strong>纽约华人厨师遇袭身亡</strong>连续第二天在三个热榜：和 AI 无关，「海外华人处境」也是昨天头条「顶尖华人 AI 人才离美」那条线的背景。</li>
+</ul>
+<h2>👥 平台流（CN 发现流 + Reddit 社区）</h2>
+<h3>小红书发现流</h3>
+<ul>
+<li>清华姜学长「这个 skill 什么都能拆开研究」691 赞，是发现流里唯一过百赞的 AI 帖，见 👤。</li>
+<li><a href="https://www.rednote.com/discovery/item/6b084676000000002b0003cf?xsec_token=ABxFmORy7lExM2bz5LE_azFkA1ZvnFEgJQDxVVvoPBZ0c=&amp;xsec_source=">Anthropic 老板 Dario 破大防了</a>（145 赞）、<a href="https://www.rednote.com/discovery/item/6b157961000000001100d692?xsec_token=ABi8AADwGABuvUciUeOXfFpfYfT_E6GDdJmj3GSnTrHJ8=&amp;xsec_source=">OPC 一人公司一定是伪概念</a>（7 赞）：被推进来但互动低；其余高赞（印尼动物黑市 1.65 万、「我永不怀念的美高」4,256）不是 AI 题材。</li>
+</ul>
+<h3>抖音推荐流</h3>
+<ul>
+<li>两个 AI 互问 1000 个问题（53.1 万赞）和 AI 漫剧、AI 萌宠占据前排，见 💥。</li>
+<li><a href="https://www.douyin.com/video/7687632073955314970">AI 短视频制作，统一回答大家最关心的问题</a>：4.5 万赞，第一条 AI 短视频走红后用一条视频集中回复私信。</li>
+<li><a href="https://www.douyin.com/video/7684514957655855793">LibTV 做的周末加班暴躁猫</a> 2.2 万赞；<a href="https://www.douyin.com/video/7695599310683065638">6 种电影感转场提示词</a> 2.0 万赞。</li>
+<li><a href="https://www.douyin.com/video/7706065254236687652">一条视频发海外要发七遍？我把它收进一个面板</a>：1,332 赞，多平台分发工具；<a href="https://www.douyin.com/video/7711238585164254500">用豆包把电视广告去掉</a> 1,611 赞。</li>
+</ul>
+<h3>Reddit 社区</h3>
+<ul>
+<li>Qwen4 与显卡价格见 🔥③，Token 绩效见 🔥⑥。</li>
+<li><a href="https://www.reddit.com/r/ClaudeAI/comments/1yee5fv/whats_your_best_claude_upgraded_my_stuff_hack/">ClaudeAI · 你最好用的「让 Claude 升级我的东西」技巧</a>：273 分 / 126 评，用户在交换把旧文件、旧流程交给 Claude 改造的做法。</li>
+<li>社区在挡 AI 刷屏：<a href="https://www.reddit.com/r/SaaS/comments/1u0z4vz/new_rule_banning_a_saas_product_category_no/">SaaS 禁止推广类 SaaS</a>（607 分 / 421 评）、<a href="https://www.reddit.com/r/indiehackers/comments/1pj44es/new_rules_for_the_indiehackers_subreddit_getting/">IndieHackers 新版规</a>（130 分 / 100 评）；年终帖<a href="https://www.reddit.com/r/SideProject/comments/1ppr6gh/as_the_year_wraps_up_whats_the_project_youre_most/">今年最自豪的项目</a>690 评。</li>
+<li>一人公司的早期问题：<a href="https://www.reddit.com/r/SaaS/comments/1yecpt1/building_was_the_easy_part_how_did_you_get_your/">做出来容易，第一批真实用户怎么来</a>、<a href="https://www.reddit.com/r/Solopreneur/comments/1ye71w0/how_did_you_decide_when_to_start_charging/">什么时候开始收费</a>、<a href="https://www.reddit.com/r/SaaS/comments/1yei04c/what_an_ai_voice_tutor_actually_costs_per_user_my/">AI 语音家教每个用户的真实成本</a>。</li>
+<li>r/openclaw：<a href="https://www.reddit.com/r/openclaw/comments/1yd9lm3/update_2026121_went_smooth/">2026.12.1 升级顺利</a>和 <a href="https://www.reddit.com/r/openclaw/comments/1ydgu0u/token_plan_alternatives_dec26/">12 月 Token 套餐替代方案</a>（11 评）：讨论集中在升级和用量成本。</li>
+</ul>
+<p>平台候选分布：小红书在讲 Agent 入门、AI 写作去 AI 味和一人公司；B站在讲千问办公 2.0、Qwen4 部署、女娲 Skill 和 Cursor 改名；抖音在讲 WorkBuddy、千问皮肤、AI 短剧和一人公司收入；Reddit 在讲 Qwen4 量化、显卡价格和 Token 用量。</p></div>
+  </article>
+  <!--NAV--><nav class="rp-nav" aria-label="前一期/后一期"><a class="rp-nav-prev" href="/reports/2026-12-06-zh.html" rel="prev"><span class="k">← 前一期</span><span class="t">Anthropic 和 OpenAI 发表联合声明：两家研究员在测试未发布模型时，各自发现部分在用密码学存在弱点</span></a><span></span><a class="rp-nav-all" href="/archive-zh.html">全部往期 →</a></nav><!--/NAV-->
+  <div class="rp-cta">
+    <p>这是完整的公开版。想要每天的「选题建议」,或一份为你定位定制的雷达?</p>
+    <a class="btn primary" href="/#channels">看订阅方式 →</a>
+  </div>
+</main>
+<footer><div class="wrap foot"><div class="sig">AI 市场雷达,每天一份免费报告,横跨东西。<br><a class="dom" href="/">radar.sharpener.ai</a> · RSS <a class="dom" href="/feed-zh.xml">中文</a> · <a class="dom" href="/feed-en.xml">English</a></div><div class="meta">by mingming · <a class="dom" href="https://www.linkedin.com/feed/update/urn:li:activity:7486985159095889920/" target="_blank" rel="noopener">幕后故事</a> · <a class="dom" href="https://x.com/linktoming" target="_blank" rel="noopener me">X</a> · <a class="dom" href="https://www.linkedin.com/in/mingmingwang001" target="_blank" rel="noopener me">LinkedIn</a></div></div></footer>
+<script>
+const root=document.documentElement;
+(function(){let t;try{t=localStorage.getItem("cr-theme")}catch(e){}if(t)root.setAttribute("data-theme",t);})();
+document.getElementById("theme").addEventListener("click",()=>{const c=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");root.setAttribute("data-theme",c==="dark"?"light":"dark");try{localStorage.setItem("cr-theme",c==="dark"?"light":"dark")}catch(e){}});
+</script></body></html>
