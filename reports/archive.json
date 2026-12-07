@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-08",
+  "lang": "zh",
+  "title": "SemiAnalysis 给 OpenAI 那次攻破 Hugging Face 的 Agent 集群算了账",
+  "summary": "SemiAnalysis 给 OpenAI 那次攻破 Hugging Face 的 Agent 集群算了账",
+  "url": "reports/2026-12-08-zh.html"
+ },
+ {
+  "date": "2026-12-08",
+  "lang": "en",
+  "title": "Agents are being built for teams and infrastructure. Grok Build gives a shared agent a per-sender identity",
+  "summary": "Agents are being built for teams and infrastructure. Grok Build gives a shared agent a per-sender identity",
+  "url": "reports/2026-12-08-en.html"
+ },
+ {
   "date": "2026-12-07",
   "lang": "zh",
   "title": "缓存命中率成了前沿模型的真实价格：SemiAnalysis 测出 Gemini 4 Neon 在 Antigravity 里的缓存未命中成本占比从约 80%",
