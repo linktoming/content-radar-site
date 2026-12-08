@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-09",
+  "lang": "zh",
+  "title": "Google 发布 Nano Banana 3：点选单个物体改图、拆 3–6 个图层、直出透明 PNG 和可编辑 SVG，API 价格与上代持平",
+  "summary": "Google 发布 Nano Banana 3：点选单个物体改图、拆 3–6 个图层、直出透明 PNG 和可编辑 SVG，API 价格与上代持平；AI 图像从\"一次性生成\"变成能进设计工作流的素材",
+  "url": "reports/2026-12-09-zh.html"
+ },
+ {
+  "date": "2026-12-09",
+  "lang": "en",
+  "title": "Agents are moving into real work: bookkeeping (Claude × QuickBooks), security ops (Perplexity Teammates)",
+  "summary": "Agents are moving into real work: bookkeeping (Claude × QuickBooks), security ops (Perplexity Teammates), long-task self-correction (OpenClaw Advisor), and agent-to-agent phone calls (Sierra)",
+  "url": "reports/2026-12-09-en.html"
+ },
+ {
   "date": "2026-12-08",
   "lang": "zh",
   "title": "SemiAnalysis 给 OpenAI 那次攻破 Hugging Face 的 Agent 集群算了账",
