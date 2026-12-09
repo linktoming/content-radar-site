@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-10",
+  "lang": "zh",
+  "title": "Nano Banana 3 把分层编辑带进生成模型，Agent 产品把竞争延伸到真实工作的交付链条",
+  "summary": "Nano Banana 3 把分层编辑带进生成模型，Agent 产品把竞争延伸到真实工作的交付链条",
+  "url": "reports/2026-12-10-zh.html"
+ },
+ {
+  "date": "2026-12-10",
+  "lang": "en",
+  "title": "Three threads run through today's sources. First, image and video models are being judged on editable",
+  "summary": "Three threads run through today's sources. First, image and video models are being judged on editable, consistent deliverables: layered SVG, open weights, and reference-to-video fidelity",
+  "url": "reports/2026-12-10-en.html"
+ },
+ {
   "date": "2026-12-09",
   "lang": "zh",
   "title": "Google 发布 Nano Banana 3：点选单个物体改图、拆 3–6 个图层、直出透明 PNG 和可编辑 SVG，API 价格与上代持平",
