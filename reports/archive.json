@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-11",
+  "lang": "zh",
+  "title": "Google 把 Gemini 工作 Agent 开放给全球企业，并让 Minis 拥有自己的 Workspace 账号，Agent 正以「同事」的身份进入组织",
+  "summary": "Google 把 Gemini 工作 Agent 开放给全球企业，并让 Minis 拥有自己的 Workspace 账号，Agent 正以「同事」的身份进入组织",
+  "url": "reports/2026-12-11-zh.html"
+ },
+ {
+  "date": "2026-12-11",
+  "lang": "en",
+  "title": "Agents are getting their own identities and resources. Gemini's work agents now open to enterprises worldwide",
+  "summary": "Agents are getting their own identities and resources. Gemini's work agents now open to enterprises worldwide, and Minis can hold their own Workspace accounts",
+  "url": "reports/2026-12-11-en.html"
+ },
+ {
   "date": "2026-12-10",
   "lang": "zh",
   "title": "Nano Banana 3 把分层编辑带进生成模型，Agent 产品把竞争延伸到真实工作的交付链条",
