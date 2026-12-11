@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-12",
+  "lang": "zh",
+  "title": "GPT-6.3 Astra 把任务拉长到一天以上，Sierra 把业务智能体接进文件与版本管理",
+  "summary": "GPT-6.3 Astra 把任务拉长到一天以上，Sierra 把业务智能体接进文件与版本管理",
+  "url": "reports/2026-12-12-zh.html"
+ },
+ {
+  "date": "2026-12-12",
+  "lang": "en",
+  "title": "Long-running agents and the infrastructure around them lead today",
+  "summary": "Long-running agents and the infrastructure around them lead today. OpenAI pitches multi-day continuous runs with GPT-6.3 Astra. Anthropic widens its risk evaluations to cover automated AI R&D",
+  "url": "reports/2026-12-12-en.html"
+ },
+ {
   "date": "2026-12-11",
   "lang": "zh",
   "title": "Google 把 Gemini 工作 Agent 开放给全球企业，并让 Minis 拥有自己的 Workspace 账号，Agent 正以「同事」的身份进入组织",

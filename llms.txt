@@ -2,12 +2,13 @@
 
 > A daily AI intelligence report covering both hemispheres in one sweep: the Western frontier (labs, X, Hacker News, VC) and China's AI scene (rednote, Bilibili, Chinese labs). Every edition covers the full circle and is published in full, free, in both Chinese and English.
 
-Published daily by mingming (https://x.com/linktoming). 131 days archived.
+Published daily by mingming (https://x.com/linktoming). 132 days archived.
 
 Each report is organised in four layers: 源头/Primary (labs and frontier sources), 解读/Sense-maker (analysis), 实战/Practitioner (builders shipping), 投资/Investor (funding and market moves).
 
 ## English editions
 
+- [2026-12-12 — Long-running agents and the infrastructure around them lead today](https://radar.sharpener.ai/reports/2026-12-12-en.html): Long-running agents and the infrastructure around them lead today. OpenAI pitches multi-day continuous runs with GPT-6.3 Astra. Anthropic widens its risk evaluations to cover automated AI R&D
 - [2026-12-11 — Agents are getting their own identities and resources. Gemini's work agents now open to enterprises worldwide](https://radar.sharpener.ai/reports/2026-12-11-en.html): Agents are getting their own identities and resources. Gemini's work agents now open to enterprises worldwide, and Minis can hold their own Workspace accounts
 - [2026-12-10 — Three threads run through today's sources. First, image and video models are being judged on editable](https://radar.sharpener.ai/reports/2026-12-10-en.html): Three threads run through today's sources. First, image and video models are being judged on editable, consistent deliverables: layered SVG, open weights, and reference-to-video fidelity
 - [2026-12-09 — Agents are moving into real work: bookkeeping (Claude × QuickBooks), security ops (Perplexity Teammates)](https://radar.sharpener.ai/reports/2026-12-09-en.html): Agents are moving into real work: bookkeeping (Claude × QuickBooks), security ops (Perplexity Teammates), long-task self-correction (OpenClaw Advisor), and agent-to-agent phone calls (Sierra)
@@ -47,10 +48,10 @@ Each report is organised in four layers: 源头/Primary (labs and frontier sourc
 - [2026-11-05 — AI competition is moving beyond generation toward durable workflows](https://radar.sharpener.ai/reports/2026-11-05-en.html): AI competition is moving beyond generation toward durable workflows: persistent knowledge, code review, deployment reliability and real-world task value
 - [2026-11-04 — AI is moving from generating outputs to completing workflows](https://radar.sharpener.ai/reports/2026-11-04-en.html): AI is moving from generating outputs to completing workflows: physical engineering, enterprise operations and software delivery
 - [2026-11-03 — AI competition is shifting from impressive answers to completed work](https://radar.sharpener.ai/reports/2026-11-03-en.html): AI competition is shifting from impressive answers to completed work. As models reduce both delivery costs and customers’ barriers to building in-house, defensibility increasingly rests on context
-- [2026-11-02 — AI is moving from impressive outputs toward dependable workflows](https://radar.sharpener.ai/reports/2026-11-02-en.html): AI is moving from impressive outputs toward dependable workflows: persistent agent state, enterprise controls, editable media and lower-cost execution
 
 ## 中文版
 
+- [2026-12-12 — GPT-6.3 Astra 把任务拉长到一天以上，Sierra 把业务智能体接进文件与版本管理](https://radar.sharpener.ai/reports/2026-12-12-zh.html): GPT-6.3 Astra 把任务拉长到一天以上，Sierra 把业务智能体接进文件与版本管理
 - [2026-12-11 — Google 把 Gemini 工作 Agent 开放给全球企业，并让 Minis 拥有自己的 Workspace 账号，Agent 正以「同事」的身份进入组织](https://radar.sharpener.ai/reports/2026-12-11-zh.html): Google 把 Gemini 工作 Agent 开放给全球企业，并让 Minis 拥有自己的 Workspace 账号，Agent 正以「同事」的身份进入组织
 - [2026-12-10 — Nano Banana 3 把分层编辑带进生成模型，Agent 产品把竞争延伸到真实工作的交付链条](https://radar.sharpener.ai/reports/2026-12-10-zh.html): Nano Banana 3 把分层编辑带进生成模型，Agent 产品把竞争延伸到真实工作的交付链条
 - [2026-12-09 — Google 发布 Nano Banana 3：点选单个物体改图、拆 3–6 个图层、直出透明 PNG 和可编辑 SVG，API 价格与上代持平](https://radar.sharpener.ai/reports/2026-12-09-zh.html): Google 发布 Nano Banana 3：点选单个物体改图、拆 3–6 个图层、直出透明 PNG 和可编辑 SVG，API 价格与上代持平；AI 图像从"一次性生成"变成能进设计工作流的素材
@@ -90,7 +91,6 @@ Each report is organised in four layers: 源头/Primary (labs and frontier sourc
 - [2026-11-05 — OpenAI 拟收购 Pierre，把 Codex 从写代码进一步推向团队审阅与交付](https://radar.sharpener.ai/reports/2026-11-05-zh.html): OpenAI 拟收购 Pierre，把 Codex 从写代码进一步推向团队审阅与交付
 - [2026-11-04 — AI 正在接手完整工作，验证、权限和成本决定交付上限](https://radar.sharpener.ai/reports/2026-11-04-zh.html): AI 正在接手完整工作，验证、权限和成本决定交付上限
 - [2026-11-03 — 🔭 主线](https://radar.sharpener.ai/reports/2026-11-03-zh.html): 🔭 主线
-- [2026-11-02 — HackerTube 把二十年的社区推荐变成个人产品，AI 创作的瓶颈正在转向选材、判断与协作](https://radar.sharpener.ai/reports/2026-11-02-zh.html): HackerTube 把二十年的社区推荐变成个人产品，AI 创作的瓶颈正在转向选材、判断与协作
 
 ## Full index
 
