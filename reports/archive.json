@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-13",
+  "lang": "zh",
+  "title": "OpenClaw 接入 GPT-6.3 Astra 持续推理，AI 工作流开始从“生成一次”走向“持续完成任务”",
+  "summary": "OpenClaw 接入 GPT-6.3 Astra 持续推理，AI 工作流开始从“生成一次”走向“持续完成任务”",
+  "url": "reports/2026-12-13-zh.html"
+ },
+ {
+  "date": "2026-12-13",
+  "lang": "en",
+  "title": "GPT-6.3 Astra's long-running continuous reasoning is moving from release notes into runtimes",
+  "summary": "GPT-6.3 Astra's long-running continuous reasoning is moving from release notes into runtimes, product comparisons and cost debates",
+  "url": "reports/2026-12-13-en.html"
+ },
+ {
   "date": "2026-12-12",
   "lang": "zh",
   "title": "GPT-6.3 Astra 把任务拉长到一天以上，Sierra 把业务智能体接进文件与版本管理",
