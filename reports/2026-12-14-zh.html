@@ -1,0 +1,257 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>这条实践侧回声来自 Greg Isenberg 与 Alex Finn 的演示，其中长时运行和额度消耗是嘉宾经验，不是通用性能保证 · AI情报</title>
+<meta name="description" content="这条实践侧回声来自 Greg Isenberg 与 Alex Finn 的演示，其中长时运行和额度消耗是嘉宾经验，不是通用性能保证">
+<link rel="canonical" href="https://radar.sharpener.ai/reports/2026-12-14-zh.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="AI情报" href="/feed-zh.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI情报">
+<meta property="og:title" content="这条实践侧回声来自 Greg Isenberg 与 Alex Finn 的演示，其中长时运行和额度消耗是嘉宾经验，不是通用性能保证">
+<meta property="og:description" content="这条实践侧回声来自 Greg Isenberg 与 Alex Finn 的演示，其中长时运行和额度消耗是嘉宾经验，不是通用性能保证">
+<meta property="og:url" content="https://radar.sharpener.ai/reports/2026-12-14-zh.html">
+<meta property="og:image" content="https://radar.sharpener.ai/assets/og.png">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-14">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="这条实践侧回声来自 Greg Isenberg 与 Alex Finn 的演示，其中长时运行和额度消耗是嘉宾经验，不是通用性能保证">
+<meta name="twitter:description" content="这条实践侧回声来自 Greg Isenberg 与 Alex Finn 的演示，其中长时运行和额度消耗是嘉宾经验，不是通用性能保证">
+<meta name="twitter:image" content="https://radar.sharpener.ai/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"这条实践侧回声来自 Greg Isenberg 与 Alex Finn 的演示，其中长时运行和额度消耗是嘉宾经验，不是通用性能保证","description":"这条实践侧回声来自 Greg Isenberg 与 Alex Finn 的演示，其中长时运行和额度消耗是嘉宾经验，不是通用性能保证","datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"zh-CN","url":"https://radar.sharpener.ai/reports/2026-12-14-zh.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.sharpener.ai/reports/2026-12-14-zh.html"},"image":"https://radar.sharpener.ai/assets/og.png","author":{"@type":"Person","name":"mingming","url":"https://radar.sharpener.ai","sameAs":["https://x.com/linktoming","https://www.linkedin.com/in/mingmingwang001"]},"publisher":{"@type":"Organization","name":"AI情报","url":"https://radar.sharpener.ai","logo":{"@type":"ImageObject","url":"https://radar.sharpener.ai/apple-touch-icon.png"}},"isAccessibleForFree":true,"about":[{"@type":"Thing","name":"Artificial intelligence"},{"@type":"Thing","name":"AI agents"},{"@type":"Thing","name":"Large language models"},{"@type":"Thing","name":"AI industry news"}]}</script>
+<style>
+:root{--ground:#ECEDEF;--surface:#F6F7F8;--raised:#FFF;--ink:#141821;--muted:#5C6470;--faint:#8A909A;--line:#D7DADF;--line-soft:#E4E6EA;--east:#C67A16;--west:#3E718F;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Songti SC","Noto Serif CJK SC",Georgia,serif;--mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,monospace}
+@media(prefers-color-scheme:dark){:root{--ground:#0B0E13;--surface:#111620;--raised:#151B26;--ink:#DCE3EC;--muted:#8A94A2;--faint:#5E6875;--line:#252F3C;--line-soft:#1B222D;--east:#E0912E;--west:#5C93B0}}
+:root[data-theme=light]{--ground:#ECEDEF;--surface:#F6F7F8;--raised:#FFF;--ink:#141821;--muted:#5C6470;--faint:#8A909A;--line:#D7DADF;--line-soft:#E4E6EA;--east:#C67A16;--west:#3E718F}
+:root[data-theme=dark]{--ground:#0B0E13;--surface:#111620;--raised:#151B26;--ink:#DCE3EC;--muted:#8A94A2;--faint:#5E6875;--line:#252F3C;--line-soft:#1B222D;--east:#E0912E;--west:#5C93B0}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Segoe UI",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+.meridian{position:fixed;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(180deg,transparent,var(--east) 12%,var(--line) 50%,var(--west) 88%,transparent);opacity:.28;z-index:0}
+@media(max-width:900px){.meridian{display:none}}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ground) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--east);box-shadow:0 0 0 3px color-mix(in srgb,var(--east) 22%,transparent)}
+.controls{display:flex;align-items:center;gap:10px}
+.edtag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.iconbtn{font-family:var(--mono);font-size:12px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:3px;padding:6px 8px;cursor:pointer}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.report-page{position:relative;z-index:1;padding:40px 0 20px}
+.rp-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:22px;border-bottom:1px solid var(--line-soft);margin-bottom:14px;flex-wrap:wrap}
+.pill{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:100px;border:1px solid var(--line);color:var(--west)}
+.rp-title{font-family:var(--serif);font-weight:600;font-size:clamp(25px,4.2vw,36px);line-height:1.2;letter-spacing:-.012em;margin:18px 0 26px;text-wrap:balance}
+.rp-body{font-size:16.5px}
+.rp-body h2{font-family:var(--serif);font-size:26px;letter-spacing:-.01em;margin:40px 0 4px;padding-top:20px;border-top:1px solid var(--line-soft)}
+.rp-body h2:first-child{border-top:0;padding-top:0;margin-top:8px}
+.rp-body h3{font-family:var(--serif);font-size:19px;margin:26px 0 6px}
+.rp-body p{margin:12px 0}
+.rp-body strong{color:var(--ink)}
+.rp-body a{color:var(--east);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--east) 30%,transparent)}
+.rp-body a:hover{border-bottom-color:var(--east)}
+.rp-body ul{padding-left:0;list-style:none}
+.rp-body li{padding:5px 0 5px 20px;position:relative}
+.rp-body li::before{content:"·";position:absolute;left:4px;color:var(--east);font-weight:700}
+.rp-body table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;display:block;overflow-x:auto}
+.rp-body th,.rp-body td{border:1px solid var(--line-soft);padding:8px 10px;text-align:left}
+.rp-body blockquote{margin:16px 0;padding:2px 18px;border-left:2px solid var(--east);color:var(--muted)}
+.rp-nav{margin:46px 0 0;padding-top:22px;border-top:1px solid var(--line-soft);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rp-nav a{display:flex;flex-direction:column;gap:5px;padding:14px 16px;border:1px solid var(--line);border-radius:5px;transition:border-color .2s,transform .18s}
+.rp-nav a:hover{border-color:var(--east);transform:translateY(-2px)}
+.rp-nav .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--east)}
+.rp-nav .t{font-size:14px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rp-nav-next{text-align:right;align-items:flex-end}
+.rp-nav-all{grid-column:1/-1;flex-direction:row!important;justify-content:center;border-style:dashed!important;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+@media(max-width:560px){.rp-nav{grid-template-columns:1fr}.rp-nav-next{text-align:left;align-items:flex-start}}
+.rp-cta{margin:44px 0 10px;padding:26px;background:var(--surface);border:1px solid var(--line);border-radius:5px;text-align:center}
+.rp-cta p{margin:0 0 16px;color:var(--muted)}
+.btn{font-family:var(--mono);font-size:13px;letter-spacing:.04em;padding:12px 20px;border-radius:3px;cursor:pointer;border:1px solid var(--ink);display:inline-block}
+.btn.primary{background:var(--ink);color:var(--ground)}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px 0 50px;margin-top:20px}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:baseline}
+/* the report wrap is only 760px: let the tagline wrap internally so the byline
+   still holds the right edge instead of dropping to its own line */
+.foot .sig{flex:1 1 300px;min-width:0;font-family:var(--serif);font-size:15.5px;line-height:1.7;color:var(--ink)}
+.foot .meta{flex:0 0 auto;white-space:nowrap;font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.06em}
+.foot .dom{color:var(--east)}
+::selection{background:color-mix(in srgb,var(--east) 30%,transparent)}
+</style><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5c11ed430a7843f2abf57ca8d4bcae46"}'></script><!-- End Cloudflare Web Analytics --></head><body>
+<div class="meridian" aria-hidden="true"></div>
+<header><div class="wrap bar">
+  <a class="brand" href="/"><span class="dot"></span><span>AI情报</span></a>
+  <div class="controls">
+    <span class="edtag">中文版</span>
+    <button class="iconbtn" id="theme" aria-label="Toggle theme">◐</button>
+  </div>
+</div></header>
+<main class="wrap report-page">
+  <article>
+    <div class="rp-head">
+      <div class="eyebrow"><time datetime="2026-12-14">2026 · 12 · 14 · 每日 AI 情报</time></div>
+      <span class="pill free">公开免费版</span>
+    </div>
+    <h1 class="rp-title">这条实践侧回声来自 Greg Isenberg 与 Alex Finn 的演示，其中长时运行和额度消耗是嘉宾经验，不是通用性能保证</h1>
+    <div class="rp-body"><h2>🔭 今日主线</h2>
+<blockquote>
+<p>本次 NEWS 抓取返回 363 条记录，覆盖 16 条采集通道；去重与筛选后形成 163 条候选，来自 10 类平台。</p>
+</blockquote>
+<ul>
+<li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.12-beta.2">OpenClaw × Greg Isenberg</a> · 今天更值得看的不是模型发布本身，而是持续执行开始进入实际工作环境：OpenClaw 的新测试版接入 Astra 与 Persistent 推理，实践者也开始把任务从单次回答扩展到整套创意交付，竞争焦点正从“生成得好”移向“能否把工作做完”。</li>
+</ul>
+<p>这条实践侧回声来自 <a href="https://www.youtube.com/shorts/pndtetTCyR0">Greg Isenberg 与 Alex Finn 的演示</a>，其中长时运行和额度消耗是嘉宾经验，不是通用性能保证。<br />
+- <a href="https://www.youtube.com/shorts/BI2nTwYptcE">课代表立正</a> · 把自己的经验写成 Skill，不等于把竞争力交出去，而是在把重复劳动转成可调用的生产能力；对内容创业者而言，真正难复制的是选什么、怎么验收，以及持续修正判断的过程。<br />
+- <a href="https://www.linkedin.com/in/aagupta/">Aakash Gupta 对谈微软 Sumit Chauhan</a> · Excel Agent 的讨论把评测成绩与使用、留存放在一起，提醒我们“能力提升”只有变成真实工作中的持续使用，才算产品价值。</p>
+<h2>🎯 源头</h2>
+<h3>Agent 运行时：新能力与交付可靠性一起演进</h3>
+<ul>
+<li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.12-beta.2">OpenClaw｜12.12 beta.2</a> · 测试版接入 GPT-6.3 Astra 和受支持路线的 Persistent 推理，同时修补权限兼容与重启后的对话恢复，说明长任务能否可靠接续与模型能力同样重要。</li>
+<li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.9">OpenClaw｜12.9 稳定版发布记录</a> · 本次新进入候选的较早稳定版列出 2,752 次提交、1,745 个 PR，并分别提供人读发布说明与机器读变更记录，体现运行时维护已需要面向人和 Agent 两种使用者。</li>
+</ul>
+<h2>💰 投资</h2>
+<ul>
+<li><a href="https://www.youtube.com/shorts/dvijKFFQpXQ">20VC｜Steve Jurvetson</a> · 这段访谈用“不押马斯克失败”表达对创始人的长期信任，呈现的是人物判断而非新交易或财务证据，不能替代对具体业务的验证。</li>
+</ul>
+<h2>🧠 解读</h2>
+<h3>能力扩大之后，用户更在意什么</h3>
+<ul>
+<li><a href="https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/">TechCrunch｜Claude 用户调查</a> · 报道援引 Anthropic 对 490,074 名 Claude 与 Claude Code 用户的调查，将 AI 安全列为最大诉求，说明产品需求并不只是更强能力，也包括用户能否放心交付任务。</li>
+<li><a href="https://www.qbitai.com/2026/12/516918.html">量子位智库｜年度趋势</a> · 其年度趋势把“如何组织智能”置于核心，映射到一人公司的变化是生产能力越来越取决于模型、流程和人的分工，而非单个工具的强弱。</li>
+<li><a href="https://letters.thedankoe.com/p/im-30-if-you-feel-lost-in-your-20s">Dan Koe｜品牌、内容与产品</a> · 文章把“谁知道你”“为何选择你”“你为他们做什么”分成内容、品牌和产品三个问题，让个人成长与商业化之间多了一条可解释的连接。</li>
+<li><a href="https://36kr.com/p/4110345211397635">36氪 / 新智元｜密码研究限制争议</a> · 报道转述 227 名专家要求放宽 AI 密码研究限制，争议核心是同一种能力既能服务防御也能用于攻击，产品安全边界并非简单的能力开关。</li>
+<li><a href="https://36kr.com/p/4109077181597186">36氪 / 爱范儿｜训练素材与创作者</a> · 这篇评论借 AI 人物光环讨论作品使用与人的权益，提示内容行业的核心矛盾并未因生成效率提高而消失：技术成果与素材贡献者的回报是两回事。</li>
+</ul>
+<h3>成本、算力与商业真实性</h3>
+<ul>
+<li><a href="https://www.qbitai.com/2026/12/516849.html">量子位｜商汤异构混推</a> · 商汤在演讲中称异构混推的性价比最高可达海外主流方案三倍，这是一项特定方案的厂商主张，真正有用的信号是推理竞争正下沉到资源组合和调度。</li>
+<li><a href="https://www.qbitai.com/2026/12/516805.html">量子位｜相干科技金贻荣</a> · 这场演讲将经典算力的物理约束与量子计算联系起来，呈现的是长期技术路线判断，而非个人工作流已经获得可用替代算力。</li>
+<li><a href="https://techcrunch.com/2026/12/13/the-quiet-dc-outfit-that-helped-crack-open-megaspeed-says-its-just-the-tip-of-the-iceberg/">TechCrunch｜Megaspeed 调查</a> · 报道围绕一家华盛顿机构参与芯片走私调查展开，说明 AI 算力供给除了价格和性能，还受到供应链可追溯性与合规约束。</li>
+<li><a href="https://36kr.com/p/4110512196355591">36氪 / 爱范儿｜AI 用水讨论</a> · 文章反思以单次聊天估算 AI 用水的叙事，对读者更重要的是区分单次使用与基础设施总体消耗，而不是把一个醒目比喻当作完整成本账。</li>
+<li><a href="https://36kr.com/p/4110376862140167">36氪 / 36氪的朋友们｜收入口径争议</a> · 报道把一家 AI 公司融资失败与 ARR 相差十倍联系起来，但现有摘要不足以确认造假结论，能确定的阅读重点是增长故事必须与可核对的收入口径分开。</li>
+</ul>
+<h3>科研与创作：新能力仍要落到具体任务</h3>
+<ul>
+<li><a href="https://36kr.com/p/4110135068083969">36氪 / 机器之心｜AI 数学研究</a> · 该文比较 OpenAI 与 Anthropic 的数学研究路径，把生成理论与人类理解之间的距离推到台前，但“人类读不懂”不能替代对证明是否成立的判断。</li>
+<li><a href="https://36kr.com/p/4110163670681093">36氪 / 新智元｜AI 自造科研工具</a> · 报道描述 GPT-6.2 为科研任务生成工具，值得关注的是 Agent 不再只操作既有软件，也开始改变完成任务所依赖的工具链。</li>
+<li><a href="https://36kr.com/p/4108533498234369">36氪 / 量子位｜DeepMind 智能体集群</a> · 这篇论文解读把智能体群体中的协作与制约作为观察对象，说明多 Agent 系统的行为不能只由单个 Agent 的表现推断。</li>
+<li><a href="https://36kr.com/p/4107903725913861">36氪 / 硬核看板｜Nano Banana 3 图像编辑</a> · 作者以图像编辑体验讨论传统修图门槛的变化，对内容生产的意义是操作步骤可能减少，但成片是否符合表达目的仍是另一层判断。</li>
+</ul>
+<h2>🔨 实践</h2>
+<ul>
+<li><a href="https://www.youtube.com/shorts/BI2nTwYptcE">课代表立正｜经验写成 Skill</a> · 他区分“让自己使用的 AI 接手具体工作”与“全世界的模型学会你的本事”，说明隐性经验显性化首先提高的是个人系统的复用能力。</li>
+<li><a href="https://www.youtube.com/shorts/pndtetTCyR0">Greg Isenberg × Alex Finn｜扩大交付范围</a> · 访谈演示从模型自生成的概念图延伸到游戏与品牌方案，说明创作者委托的对象可以从单张素材扩大到一组相互配合的交付物，但演示不等于商业成果。</li>
+<li><a href="https://www.youtube.com/shorts/XJZS1CBMNjE">Greg Isenberg × Alex Finn｜提问式协作</a> · 同场访谈的另一段强调把自身技能、兴趣和问题交给模型共同探索，提示好结果依赖任务上下文，而非一条可以脱离个人条件复制的万能提示词。</li>
+</ul>
+<h2>🔥 专业热榜</h2>
+<h3>HN</h3>
+<ul>
+<li><a href="https://www.sid.ai/research/llm-output-vs-human-text">HN / SID｜机器文本的供给规模</a> · 研究标题估算 AI 每十五天生成相当于公开互联网规模的文本（32 分、23 条评论），其启发是文字供给越来越廉价，而可追溯证据与编辑筛选越来越重要。</li>
+<li><a href="https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/">HN / Quesma｜语音驱动的三维家乡</a> · 作者展示用旧 Echo Dot 语音交互构建 144 平方公里开放世界（218 分、104 条评论），把个人记忆转成可体验场景的创作门槛正在变化。</li>
+<li><a href="https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md">HN / pirateface｜开放权重的确定性分发标识</a> · 该规范讨论为模型权重生成确定性 BitTorrent 标识（145 分、28 条评论），关注点从“哪里下载”延伸到不同渠道拿到的是不是同一份模型。</li>
+<li><a href="https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/">HN / David Álvarez Rosa｜新服务器初始化</a> · 这份服务器上手清单获得 235 分和 123 条评论，说明独立开发者的交付瓶颈仍包括基础运维，而不只是应用代码生成。</li>
+</ul>
+<h3>GitHub Trending</h3>
+<ul>
+<li><a href="https://github.com/AlexsJones/llmfit">GitHub / AlexsJones｜llmfit</a> · 工具用一条命令匹配本机硬件能运行的模型，将本地 AI 的起点从追参数大小改成确认真实资源约束。</li>
+<li><a href="https://github.com/KeygraphHQ/shannon">GitHub / KeygraphHQ｜Shannon</a> · 该项目把源码分析与实际漏洞验证组合为 Web 和 API 渗透测试 Agent，体现安全工具正在从列出疑点走向提供可复现证据。</li>
+<li><a href="https://github.com/abhinavxd/libredesk">GitHub / abhinavxd｜libredesk</a> · 单二进制、自托管的开源客服台提供轻量客户支持基础设施，对小团队的意义是客户沟通系统也可以采用更低运维复杂度的形态。</li>
+</ul>
+<h3>Product Hunt</h3>
+<ul>
+<li><a href="https://www.producthunt.com/products/free-ai-mastering">Product Hunt｜Free AI Mastering</a> · 产品声称在浏览器内完成 AI 母带处理而无需上传音频，把音频后期的一部分计算移到用户端，减少创作者交付素材的环节。</li>
+<li><a href="https://www.producthunt.com/products/aucert">Product Hunt｜Aucert</a> · 产品把 AI 移动应用测试嵌入每次构建，说明自动化价值正在从替人生成产品延伸到替人反复检查产品。</li>
+<li><a href="https://www.producthunt.com/products/docsalot-2">Product Hunt｜DocsAlot Support Widget</a> · 产品基于已有文档在网站上回答支持问题，让创作者积累的说明材料同时承担售后入口，而不是只做静态知识库。</li>
+<li><a href="https://www.producthunt.com/products/gemini-6">Product Hunt｜Gemini Transcribe 1 &amp; Live 1</a> · 这条榜单入口聚焦实时通话和长录音转写，显示语音能力正围绕会议、访谈等完整素材进入工作流，而非只停留于语音演示。</li>
+<li><a href="https://www.producthunt.com/products/littlepost">Product Hunt｜LittlePost</a> · 产品把对手机说话衔接到实体照片明信片寄送，呈现了一个小而完整的商业切口：用户购买的是现实交付，而不是文本生成本身。</li>
+</ul>
+<h3>Hugging Face</h3>
+<ul>
+<li><a href="https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap">Hugging Face / Hugging Apps｜人脸替换 Space</a> · 该换脸演示获得 1,321 个赞，说明可直接体验的视觉编辑入口仍有关注度，但点赞并不能证明输出质量或商业使用条件。</li>
+</ul>
+<h3>HF Papers</h3>
+<ul>
+<li><a href="https://huggingface.co/papers/2612.17172">HF Papers / Ruiyang Si 等｜PyRUA-Coder</a> · 论文尝试协调机器人实时执行与开放世界泛化（96 赞），把“会推理”之外的动作表达与响应速度纳入 Agent 能力边界。</li>
+<li><a href="https://huggingface.co/papers/2612.16918">HF Papers / Weiyu Zhao 等｜MiDiVLA</a> · 研究从互联网视频中学习潜在动作以降低对遥操作轨迹的依赖（38 赞），探索的是机器人学习数据如何从昂贵采集转向利用已有内容。</li>
+<li><a href="https://huggingface.co/papers/2612.16851">HF Papers / Sangoh Kim 等｜Planopolis</a> · 研究尝试从单张布局生成逼真的三维城市（31 赞），其创作价值在于同时保留结构约束与视觉细节，而不只是随机生成漂亮场景。</li>
+<li><a href="https://huggingface.co/papers/2612.17132">HF Papers / Kangye Ji 等｜世界模型辅助实时 VLA</a> · 论文用世界模型前瞻处理视觉语言动作策略的推理延迟（23 赞），表明实时 Agent 的关键问题是行动时状态已经改变，而非单纯模型不够聪明。</li>
+</ul>
+<h3>papers.cool</h3>
+<ul>
+<li><a href="https://papers.cool/arxiv/2612.17253">papers.cool｜Axiom 多语言遗憾识别</a> · 论文把遗憾检测与领域识别拆成两个分类任务，并采用成本敏感学习，为理解评论中的具体困扰提供了比笼统情感正负更细的研究切口。</li>
+<li><a href="https://papers.cool/arxiv/2612.17234">papers.cool｜本体的有限刻画</a> · 论文研究如何用有限正反例刻画特定描述逻辑中的本体，呼应了知识系统的基础问题：规则是否清楚，要看能否被实例区分，而不只是名字是否漂亮。</li>
+</ul>
+<h2>👥 我的 feeds（by-feed·mine）</h2>
+<h3>X For-You</h3>
+<p>今日无 X For-You 数据。</p>
+<h3>LinkedIn</h3>
+<ul>
+<li><a href="https://www.linkedin.com/in/adrianteoyc/">LinkedIn / Adrian Teo｜新面孔</a> · 他因教学中难以统一给学生分配图像与视频生成额度而自建平台，说明垂直产品的需求可以来自课程交付中的支付与管理摩擦，而不必来自新模型能力。</li>
+<li><a href="https://www.linkedin.com/in/katherine-i-0271b4205/">LinkedIn / Katherine I.｜新面孔</a> · 她复盘花约五万美元验证消费业务后指出“接触得到客户”不等于“获得客户注意力”，让渠道合作与真正成交之间的距离变得具体。</li>
+<li><a href="https://www.linkedin.com/in/robinalex/">LinkedIn / Robin Alex｜新面孔</a> · 他从熟悉的游戏社群里帮人搭服务器获得付费客户，展示了一条从已有信任关系发现问题、再形成服务的创业路径。</li>
+<li><a href="https://www.linkedin.com/in/shejiho/">LinkedIn / Sheji Ho｜新面孔</a> · 他把擅长本职工作与重造工具、团队流程区分开来，解释了为什么给每个人配上前沿模型并不会自动带来组织转型。</li>
+<li><a href="https://www.linkedin.com/in/igor-ushakoff/">LinkedIn / Igor Ushakov｜新面孔</a> · 他将 AI 项目管理任务按草稿核验难度与犯错代价排序，给出一种比“哪些工作能自动化”更实际的落地尺度：哪些结果人能低成本验收。</li>
+<li><a href="https://www.linkedin.com/in/david-tay/">LinkedIn / David Tay｜新面孔</a> · 他介绍 Jev 1.14 的实验性图像框选、图像输入与更长上下文，把模型价值定位在稳定输出类型化结果，而不是一味延长推理过程。</li>
+<li><a href="https://www.linkedin.com/in/laurenceliew/">LinkedIn / Laurence Liew｜新面孔</a> · 他指出工厂复制固定蓝图而软件每次提交都在修改蓝图，因此“无人灯塔工厂”不能直接证明无人软件开发已经可靠。</li>
+<li><a href="https://www.linkedin.com/in/aagupta/">LinkedIn / Aakash Gupta｜新面孔</a> · 对谈披露 Excel Agent 上线时评测低于人类，但同时看替代方案、真实使用和留存，说明上线判断需要多种证据，而不是只等一个分数越线。</li>
+<li><a href="https://www.linkedin.com/in/ygajera/">LinkedIn / Yash Gajera｜新面孔</a> · 他拆解 MiniMax 自报测试后指出 MFlashKV 主要缓解长会话挤满 HBM 的容量拐点，而不是让 SSD 普遍快过 HBM，提醒“降本百分比”经常掩盖了比较条件。</li>
+<li><a href="https://www.linkedin.com/company/google/">LinkedIn / Google｜官方账号补充</a> · Google 宣布由其部署和持续支持、MIT 购买专用访问的本地量子计算协议，显示研究设备正在尝试进入付费服务形态，而非已经成为个人可用的通用算力。</li>
+</ul>
+<h3>YouTube 首页</h3>
+<p>本期没有可新增列出的 YouTube 首页条目；不以追踪频道的视频补充这一栏。</p>
+<h2>🔭 主线</h2>
+<ul>
+<li><a href="https://www.douyin.com/video/7669351792022941626">抖音·数字人口播流程演示</a>〔2.5 万赞〕——把文案、数字人、动效与剪辑连起来的展示，比“又会一种生成工具”更接近内容生产系统，但作者也明确承认尚非一键全自动。</li>
+<li><a href="https://www.douyin.com/video/7718696117215979194">别闹了豆刨·抖音</a>〔12.1 万赞，页面显示 11 小时前〕——情绪转移被包装成理发故事，观众先消费人物与情节，再接受 AI 制作方式。</li>
+<li><a href="https://www.rednote.com/search_result/6ae15712000000001401d48a?xsec_token=AB0bXJxf8xGOhPvwnzx6QXtP_bO5XLwOAzyxG0roHI7SQ=&amp;xsec_source=">momo·小红书</a>〔2128 赞〕——对 WorkBuddy 的负面体验与自动化演示并存，工具能跑出样片和用户愿意长期使用仍是两件事。</li>
+</ul>
+<h2>🔥 热点话题（大家最近集中关注什么）</h2>
+<h3>领域热点</h3>
+<ul>
+<li><a href="https://www.rednote.com/search_result/6a9a9e76000000002b011989?xsec_token=ABykXFTt2FTH8S03IzmAecRhKoWMwKtKZ8Yi1CoCzyG88=&amp;xsec_source=">丑穷女孩陈浪浪·小红书</a>〔3.28 万赞，同平台 P100；9 月旧作〕与 <a href="https://www.douyin.com/video/7708772526473743658">灵机漫话·抖音</a>〔1.3 万赞；11-16〕——宠物视频教程在本期搜索中仍以高累计互动出现，说明“熟悉的宠物情绪＋可完成的小作品”比抽象的 AI 创业更容易让人理解。</li>
+<li><a href="https://www.bilibili.com/video/BV1m6eA6GEQe">B站·豆包工作联动剪映演示</a>〔1.7 万播放，P98〕与 <a href="https://www.bilibili.com/video/BV1rhe4z1Eu1">B站·剪映自然语言剪辑教程</a>〔9257 播放，P97〕——视频自动化的关注点已经从生成镜头扩展到素材导入、字幕配音和可编辑草稿，剪辑工具的衔接成为具体内容题材。</li>
+<li><a href="https://www.douyin.com/video/7718364179882926762">抖音·杭州宣传片演示</a>〔9829 赞，P81〕与 <a href="https://www.douyin.com/video/7718682730216590628">抖音·郑州宣传片实测</a>〔7024 赞，P77〕——新模型讨论借城市意象变成可观看的样片竞赛，真正抓住眼球的是视觉叙事而非参数表。</li>
+<li><a href="https://www.douyin.com/video/7700409885808962043">ATIpiu·抖音</a>〔20.9 万赞，P99；10-25〕与 <a href="https://www.rednote.com/search_result/6ae15712000000001401d48a?xsec_token=AB0bXJxf8xGOhPvwnzx6QXtP_bO5XLwOAzyxG0roHI7SQ=&amp;xsec_source=">momo·小红书</a>〔2128 赞，P90；10-28〕——降低预算与吐槽不好用同时拥有互动，受众关注的不只是能力上限，还有付费之后能否省事。</li>
+<li><a href="https://www.douyin.com/video/7697197478675795210">珍妮丁丁说·抖音</a>〔6616 赞，P75；10-16〕与 <a href="https://www.rednote.com/search_result/6a7fbd780000000028031899?xsec_token=ABTHldEqU5kAbGH2MAzJqeVVSFOt97wN6k0ktONzWKNmk=&amp;xsec_source=">That chill guy·小红书</a>〔328 赞；8-15〕——“去 AI 腔”被反复包装成实测和删除清单，内容创作者的痛点正从写不出来变成写出来却不像自己。</li>
+<li><a href="https://www.reddit.com/r/LocalLLaMA/comments/1yjxrwr/qwen435ba3bunbound_v14_is_out_improved_tool/">Turbulent-Sky5396·Reddit 本地模型社区</a>〔372 分、112 评论，P100〕——作者用工具调用成功率从 87% 到 91.7% 的自报改进吸引讨论，本地模型的传播卖点正在从“跑得动”向“能执行任务”移动。</li>
+</ul>
+<h3>泛社会热点</h3>
+<ul>
+<li><a href="https://www.toutiao.com/trending/7717961969135796260/?category_name=topic_innerflow&amp;event_type=hot_board&amp;log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227717961969135796260%22%2C%22hot_board_impr_id%22%3A%2220261214034432F0AF73421373FA9FF44F%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9D%90%E9%A3%9E%E6%9C%BA%E5%B8%A6%E5%85%85%E7%94%B5%E5%AE%9D%E8%A6%81%E6%B1%82%E5%86%8D%E5%8D%87%E7%BA%A7%22%7D&amp;rank=&amp;style_id=40132&amp;topic_id=7717961969135796260">今日头条热榜·充电宝登机讨论</a>〔热度 48,519,458〕——出行限制类标题进入高热区，折射的是普通人对“旧经验突然失效”的焦虑，而不是又一条 AI 产品消息。</li>
+<li><a href="https://www.toutiao.com/trending/7718251236203266598/?category_name=topic_innerflow&amp;event_type=hot_board&amp;log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227718251236203266598%22%2C%22hot_board_impr_id%22%3A%2220261214034432F0AF73421373FA9FF44F%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%B1%AA%E8%BD%A6%E9%9B%86%E4%BD%93%E5%A4%A7%E9%99%8D%E4%BB%B7%22%7D&amp;rank=&amp;style_id=40132&amp;topic_id=7718251236203266598">今日头条热榜·豪车降价讨论</a>〔热度 32,523,565〕——价格变化引发的是身份符号与实用价值的重新衡量，与创作者和个体经营者的消费判断直接相连。</li>
+<li><a href="https://www.douyin.com/search/%E9%81%87%E5%88%B0%E4%BA%86%E5%B0%8F%E6%97%B6%E5%80%99%E7%9A%84%E8%87%AA%E5%B7%B1">抖音热榜·遇见小时候的自己</a>〔热度 7,790,249〕——童年自我成为共同表达入口，个人记忆比抽象成长口号更容易承载情绪共鸣。</li>
+</ul>
+<h2>👥 平台流（CN 发现流 + Reddit 社区）</h2>
+<h3>小红书发现流</h3>
+<ul>
+<li><a href="https://www.rednote.com/discovery/item/6b1e91d30000000016008c81?xsec_token=ABKukAcZFa30yhQZHuA3V7CRVTAti4i-DLgA8wf0P-X3Q=&amp;xsec_source=pc_feed">三明治同学·家庭教育场景</a>〔2 赞〕——把 AI 放入家庭教育具体情境属于低热的小场景信号，价值在场景明确而非已有传播规模。</li>
+<li><a href="https://www.rednote.com/discovery/item/6b0f7e0f0000000028039888?xsec_token=ABIH1I35iPtvyvf7xkGTyC1zNUl8ifC_J7n5-DsHP4JB4=&amp;xsec_source=pc_feed">金羊网·仿生机械茶几</a>〔1075 赞〕——自制家具的可见运动效果说明，实体改造过程同样能承担“普通人造东西”的观看吸引力。</li>
+<li><a href="https://www.rednote.com/discovery/item/6b1b407b000000001300543f?xsec_token=ABLN0e5SPlCZTyIWR7ZiAVdap0UUbZWKHiblgKLOWgE9s=&amp;xsec_source=pc_feed">Reinaaaaaa·前字节人的职业观察</a>〔12 赞〕——以从业背景讨论 AI 时代岗位价值，当前只有标题级线索，尚不足以认定新的职业机会。</li>
+</ul>
+<h3>抖音推荐流</h3>
+<ul>
+<li><a href="https://www.douyin.com/video/7685544695811820806">设计师言炎·宠物商品广告创意</a>〔短视频·361 赞〕——先拆竞品与评论再形成三类广告素材，把生成之前的创意判断暴露出来，而不是只展示漂亮成片。</li>
+<li><a href="https://www.douyin.com/video/7706861503470734635">AI懵子·界面审美 Skills</a>〔短视频·2728 赞〕——围绕页面细节、动效和品牌视觉组合技能，反映做得出来之后的下一层需求是呈现质量。</li>
+<li><a href="https://www.douyin.com/video/7698583107477278015">老白AI拆解局·收藏转知识日报</a>〔短视频·671 赞〕——把收藏内容变成每日可读产出，知识管理的价值开始从储存转向持续取用。</li>
+<li><a href="https://www.douyin.com/video/7718071260311309606">理想三旬·Muse 自测系统</a>〔短视频·129 赞〕——作者从高 Token 消耗转向自测设计，说明自动化运行成本会把使用者推向可观测与可验证的工作流。</li>
+</ul>
+<h3>Reddit 社区</h3>
+<ul>
+<li><a href="https://www.reddit.com/r/ClaudeAI/comments/1yjw8vq/is_anyone_using_claude_to_actively_shape_their/">LeberkasInvestor·职业与个人发展讨论</a>〔124 分、86 评论〕——用户询问如何让 Claude 参与职业规划，AI 陪伴的需求正在延伸到持续的成长决策。</li>
+<li><a href="https://www.reddit.com/r/openclaw/comments/1yj97jc/how_do_longterm_openclaw_users_manage_their/">Nice-Log-618·OpenClaw 长会话困境</a>〔14 分、21 评论〕——作者为不断增长的主会话困扰数个周末，长期助手的难点不在首次启动，而在上下文持续积累后的维护。</li>
+<li><a href="https://www.reddit.com/r/indiehackers/comments/1yjv4mt/6_weeks_after_launch_my_email_tool_has_400_users/">BatsAapje·邮件工具增长复盘</a>〔9 分、32 评论〕——作者自报上线六周有 400 用户但月经常性收入仅 67 美元，把用户增长与付费增长之间的落差具体化了。</li>
+<li><a href="https://www.reddit.com/r/SideProject/comments/1yjt33g/does_anyone_else_have_20_unfinished_side_projects/">DaggerMarked·未完成副项目讨论</a>〔74 分、83 评论〕——同时拥有二十个未完成项目却仍想开新坑的提问，揭示低开发门槛并不自动带来完成与交付。</li>
+<li><a href="https://www.reddit.com/r/SideProject/comments/1yjynvp/turning_youtube_videos_into_wellformatted_ebooks/">texter_minator·视频转电子书实验</a>〔13 分、7 评论〕——以 Telegram 把视频转为适配阅读器的电子书，是跨媒介重组内容而非再造一个通用聊天框的产品尝试。</li>
+</ul></div>
+  </article>
+  <!--NAV--><nav class="rp-nav" aria-label="前一期/后一期"><a class="rp-nav-prev" href="/reports/2026-12-13-zh.html" rel="prev"><span class="k">← 前一期</span><span class="t">OpenClaw 接入 GPT-6.3 Astra 持续推理，AI 工作流开始从“生成一次”走向“持续完成任务”</span></a><span></span><a class="rp-nav-all" href="/archive-zh.html">全部往期 →</a></nav><!--/NAV-->
+  <div class="rp-cta">
+    <p>这是完整的公开版。想要每天的「选题建议」,或一份为你定位定制的雷达?</p>
+    <a class="btn primary" href="/#channels">看订阅方式 →</a>
+  </div>
+</main>
+<footer><div class="wrap foot"><div class="sig">AI 市场雷达,每天一份免费报告,横跨东西。<br><a class="dom" href="/">radar.sharpener.ai</a> · RSS <a class="dom" href="/feed-zh.xml">中文</a> · <a class="dom" href="/feed-en.xml">English</a></div><div class="meta">by mingming · <a class="dom" href="https://www.linkedin.com/feed/update/urn:li:activity:7486985159095889920/" target="_blank" rel="noopener">幕后故事</a> · <a class="dom" href="https://x.com/linktoming" target="_blank" rel="noopener me">X</a> · <a class="dom" href="https://www.linkedin.com/in/mingmingwang001" target="_blank" rel="noopener me">LinkedIn</a></div></div></footer>
+<script>
+const root=document.documentElement;
+(function(){let t;try{t=localStorage.getItem("cr-theme")}catch(e){}if(t)root.setAttribute("data-theme",t);})();
+document.getElementById("theme").addEventListener("click",()=>{const c=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");root.setAttribute("data-theme",c==="dark"?"light":"dark");try{localStorage.setItem("cr-theme",c==="dark"?"light":"dark")}catch(e){}});
+</script></body></html>

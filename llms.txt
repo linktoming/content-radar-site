@@ -2,12 +2,13 @@
 
 > A daily AI intelligence report covering both hemispheres in one sweep: the Western frontier (labs, X, Hacker News, VC) and China's AI scene (rednote, Bilibili, Chinese labs). Every edition covers the full circle and is published in full, free, in both Chinese and English.
 
-Published daily by mingming (https://x.com/linktoming). 133 days archived.
+Published daily by mingming (https://x.com/linktoming). 134 days archived.
 
 Each report is organised in four layers: 源头/Primary (labs and frontier sources), 解读/Sense-maker (analysis), 实战/Practitioner (builders shipping), 投资/Investor (funding and market moves).
 
 ## English editions
 
+- [2026-12-14 — 🔭 Today's Thread](https://radar.sharpener.ai/reports/2026-12-14-en.html): 🔭 Today's Thread
 - [2026-12-13 — GPT-6.3 Astra's long-running continuous reasoning is moving from release notes into runtimes](https://radar.sharpener.ai/reports/2026-12-13-en.html): GPT-6.3 Astra's long-running continuous reasoning is moving from release notes into runtimes, product comparisons and cost debates
 - [2026-12-12 — Long-running agents and the infrastructure around them lead today](https://radar.sharpener.ai/reports/2026-12-12-en.html): Long-running agents and the infrastructure around them lead today. OpenAI pitches multi-day continuous runs with GPT-6.3 Astra. Anthropic widens its risk evaluations to cover automated AI R&D
 - [2026-12-11 — Agents are getting their own identities and resources. Gemini's work agents now open to enterprises worldwide](https://radar.sharpener.ai/reports/2026-12-11-en.html): Agents are getting their own identities and resources. Gemini's work agents now open to enterprises worldwide, and Minis can hold their own Workspace accounts
@@ -47,10 +48,10 @@ Each report is organised in four layers: 源头/Primary (labs and frontier sourc
 - [2026-11-07 — Useful outcomes and finished entertainment travel further than model names](https://radar.sharpener.ai/reports/2026-11-07-en.html): Useful outcomes and finished entertainment travel further than model names. The supplied examples cluster around practical tutorials, repeatable creative workflows
 - [2026-11-06 — AI products are moving from isolated capabilities toward durable workflows](https://radar.sharpener.ai/reports/2026-11-06-en.html): AI products are moving from isolated capabilities toward durable workflows: recoverable agent state, controlled enterprise deployment, specialized security work and connected creative production
 - [2026-11-05 — AI competition is moving beyond generation toward durable workflows](https://radar.sharpener.ai/reports/2026-11-05-en.html): AI competition is moving beyond generation toward durable workflows: persistent knowledge, code review, deployment reliability and real-world task value
-- [2026-11-04 — AI is moving from generating outputs to completing workflows](https://radar.sharpener.ai/reports/2026-11-04-en.html): AI is moving from generating outputs to completing workflows: physical engineering, enterprise operations and software delivery
 
 ## 中文版
 
+- [2026-12-14 — 这条实践侧回声来自 Greg Isenberg 与 Alex Finn 的演示，其中长时运行和额度消耗是嘉宾经验，不是通用性能保证](https://radar.sharpener.ai/reports/2026-12-14-zh.html): 这条实践侧回声来自 Greg Isenberg 与 Alex Finn 的演示，其中长时运行和额度消耗是嘉宾经验，不是通用性能保证
 - [2026-12-13 — OpenClaw 接入 GPT-6.3 Astra 持续推理，AI 工作流开始从“生成一次”走向“持续完成任务”](https://radar.sharpener.ai/reports/2026-12-13-zh.html): OpenClaw 接入 GPT-6.3 Astra 持续推理，AI 工作流开始从“生成一次”走向“持续完成任务”
 - [2026-12-12 — GPT-6.3 Astra 把任务拉长到一天以上，Sierra 把业务智能体接进文件与版本管理](https://radar.sharpener.ai/reports/2026-12-12-zh.html): GPT-6.3 Astra 把任务拉长到一天以上，Sierra 把业务智能体接进文件与版本管理
 - [2026-12-11 — Google 把 Gemini 工作 Agent 开放给全球企业，并让 Minis 拥有自己的 Workspace 账号，Agent 正以「同事」的身份进入组织](https://radar.sharpener.ai/reports/2026-12-11-zh.html): Google 把 Gemini 工作 Agent 开放给全球企业，并让 Minis 拥有自己的 Workspace 账号，Agent 正以「同事」的身份进入组织
@@ -90,7 +91,6 @@ Each report is organised in four layers: 源头/Primary (labs and frontier sourc
 - [2026-11-07 — 排序候选 834 条，另有信任召回 187 条，并补充视频号对标作品与评论](https://radar.sharpener.ai/reports/2026-11-07-zh.html): 排序候选 834 条，另有信任召回 187 条，并补充视频号对标作品与评论
 - [2026-11-06 — OpenClaw 与 Perplexity 把 Agent 推向共享协作，内容生产开始同时争夺生成能力和工作上下文](https://radar.sharpener.ai/reports/2026-11-06-zh.html): OpenClaw 与 Perplexity 把 Agent 推向共享协作，内容生产开始同时争夺生成能力和工作上下文
 - [2026-11-05 — OpenAI 拟收购 Pierre，把 Codex 从写代码进一步推向团队审阅与交付](https://radar.sharpener.ai/reports/2026-11-05-zh.html): OpenAI 拟收购 Pierre，把 Codex 从写代码进一步推向团队审阅与交付
-- [2026-11-04 — AI 正在接手完整工作，验证、权限和成本决定交付上限](https://radar.sharpener.ai/reports/2026-11-04-zh.html): AI 正在接手完整工作，验证、权限和成本决定交付上限
 
 ## Full index
 

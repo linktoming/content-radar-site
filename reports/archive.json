@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-14",
+  "lang": "zh",
+  "title": "这条实践侧回声来自 Greg Isenberg 与 Alex Finn 的演示，其中长时运行和额度消耗是嘉宾经验，不是通用性能保证",
+  "summary": "这条实践侧回声来自 Greg Isenberg 与 Alex Finn 的演示，其中长时运行和额度消耗是嘉宾经验，不是通用性能保证",
+  "url": "reports/2026-12-14-zh.html"
+ },
+ {
+  "date": "2026-12-14",
+  "lang": "en",
+  "title": "🔭 Today's Thread",
+  "summary": "🔭 Today's Thread",
+  "url": "reports/2026-12-14-en.html"
+ },
+ {
   "date": "2026-12-13",
   "lang": "zh",
   "title": "OpenClaw 接入 GPT-6.3 Astra 持续推理，AI 工作流开始从“生成一次”走向“持续完成任务”",
