@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-15",
+  "lang": "zh",
+  "title": "OpenAI 的 Skydive 与 Google 的新版 Gemini agent 在 12 月 14 日同一天上线",
+  "summary": "OpenAI 的 Skydive 与 Google 的新版 Gemini agent 在 12 月 14 日同一天上线，“让 AI 直接操作你的电脑”从实验室演示变成了两家头部产品的正式功能",
+  "url": "reports/2026-12-15-zh.html"
+ },
+ {
+  "date": "2026-12-15",
+  "lang": "en",
+  "title": "Computer-use agents became products on the same day. OpenAI launched Skydive",
+  "summary": "Computer-use agents became products on the same day. OpenAI launched Skydive, which lets ChatGPT see and operate your Mac. Google shipped a new Gemini agent",
+  "url": "reports/2026-12-15-en.html"
+ },
+ {
   "date": "2026-12-14",
   "lang": "zh",
   "title": "这条实践侧回声来自 Greg Isenberg 与 Alex Finn 的演示，其中长时运行和额度消耗是嘉宾经验，不是通用性能保证",
