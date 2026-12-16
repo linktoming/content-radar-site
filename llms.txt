@@ -2,12 +2,13 @@
 
 > A daily AI intelligence report covering both hemispheres in one sweep: the Western frontier (labs, X, Hacker News, VC) and China's AI scene (rednote, Bilibili, Chinese labs). Every edition covers the full circle and is published in full, free, in both Chinese and English.
 
-Published daily by mingming (https://x.com/linktoming). 135 days archived.
+Published daily by mingming (https://x.com/linktoming). 136 days archived.
 
 Each report is organised in four layers: 源头/Primary (labs and frontier sources), 解读/Sense-maker (analysis), 实战/Practitioner (builders shipping), 投资/Investor (funding and market moves).
 
 ## English editions
 
+- [2026-12-17 — Replit is acquiring Cline so it can offer both cloud and local agent deployment](https://radar.sharpener.ai/reports/2026-12-17-en.html): Replit is acquiring Cline so it can offer both cloud and local agent deployment. Harnesses, not just models, are now benchmarked in public and shown to lift scores
 - [2026-12-15 — Computer-use agents became products on the same day. OpenAI launched Skydive](https://radar.sharpener.ai/reports/2026-12-15-en.html): Computer-use agents became products on the same day. OpenAI launched Skydive, which lets ChatGPT see and operate your Mac. Google shipped a new Gemini agent
 - [2026-12-14 — 🔭 Today's Thread](https://radar.sharpener.ai/reports/2026-12-14-en.html): 🔭 Today's Thread
 - [2026-12-13 — GPT-6.3 Astra's long-running continuous reasoning is moving from release notes into runtimes](https://radar.sharpener.ai/reports/2026-12-13-en.html): GPT-6.3 Astra's long-running continuous reasoning is moving from release notes into runtimes, product comparisons and cost debates
@@ -47,10 +48,10 @@ Each report is organised in four layers: 源头/Primary (labs and frontier sourc
 - [2026-11-09 — AI is moving from generating answers toward maintaining memory, completing tasks and operating reliably](https://radar.sharpener.ai/reports/2026-11-09-en.html): AI is moving from generating answers toward maintaining memory, completing tasks and operating reliably
 - [2026-11-08 — Agents are moving from impressive answers toward dependable work](https://radar.sharpener.ai/reports/2026-11-08-en.html): Agents are moving from impressive answers toward dependable work: recovery, reusable memory, real-task evaluation and safer integrations
 - [2026-11-07 — Useful outcomes and finished entertainment travel further than model names](https://radar.sharpener.ai/reports/2026-11-07-en.html): Useful outcomes and finished entertainment travel further than model names. The supplied examples cluster around practical tutorials, repeatable creative workflows
-- [2026-11-06 — AI products are moving from isolated capabilities toward durable workflows](https://radar.sharpener.ai/reports/2026-11-06-en.html): AI products are moving from isolated capabilities toward durable workflows: recoverable agent state, controlled enterprise deployment, specialized security work and connected creative production
 
 ## 中文版
 
+- [2026-12-17 — Replit 用公司史上最大的一笔收购买下开源编码 agent Cline（Replit），卖点不是“更会写代码”](https://radar.sharpener.ai/reports/2026-12-17-zh.html): Replit 用公司史上最大的一笔收购买下开源编码 agent Cline（Replit），卖点不是“更会写代码”，而是“企业可以决定 agent 跑在云上还是本地、用闭源还是开放权重模型”
 - [2026-12-15 — OpenAI 的 Skydive 与 Google 的新版 Gemini agent 在 12 月 14 日同一天上线](https://radar.sharpener.ai/reports/2026-12-15-zh.html): OpenAI 的 Skydive 与 Google 的新版 Gemini agent 在 12 月 14 日同一天上线，“让 AI 直接操作你的电脑”从实验室演示变成了两家头部产品的正式功能
 - [2026-12-14 — 这条实践侧回声来自 Greg Isenberg 与 Alex Finn 的演示，其中长时运行和额度消耗是嘉宾经验，不是通用性能保证](https://radar.sharpener.ai/reports/2026-12-14-zh.html): 这条实践侧回声来自 Greg Isenberg 与 Alex Finn 的演示，其中长时运行和额度消耗是嘉宾经验，不是通用性能保证
 - [2026-12-13 — OpenClaw 接入 GPT-6.3 Astra 持续推理，AI 工作流开始从“生成一次”走向“持续完成任务”](https://radar.sharpener.ai/reports/2026-12-13-zh.html): OpenClaw 接入 GPT-6.3 Astra 持续推理，AI 工作流开始从“生成一次”走向“持续完成任务”
@@ -90,7 +91,6 @@ Each report is organised in four layers: 源头/Primary (labs and frontier sourc
 - [2026-11-09 — Anthropic 的“做梦”记忆与 Agent 评测潮，把竞争推进到能否稳定完成工作](https://radar.sharpener.ai/reports/2026-11-09-zh.html): Anthropic 的“做梦”记忆与 Agent 评测潮，把竞争推进到能否稳定完成工作
 - [2026-11-08 — Agent 的下一轮竞争落在记忆、验收和成果成本上，内容生意的稀缺项转向品味与分发](https://radar.sharpener.ai/reports/2026-11-08-zh.html): Agent 的下一轮竞争落在记忆、验收和成果成本上，内容生意的稀缺项转向品味与分发
 - [2026-11-07 — 排序候选 834 条，另有信任召回 187 条，并补充视频号对标作品与评论](https://radar.sharpener.ai/reports/2026-11-07-zh.html): 排序候选 834 条，另有信任召回 187 条，并补充视频号对标作品与评论
-- [2026-11-06 — OpenClaw 与 Perplexity 把 Agent 推向共享协作，内容生产开始同时争夺生成能力和工作上下文](https://radar.sharpener.ai/reports/2026-11-06-zh.html): OpenClaw 与 Perplexity 把 Agent 推向共享协作，内容生产开始同时争夺生成能力和工作上下文
 
 ## Full index
 
