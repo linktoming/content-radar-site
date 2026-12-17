@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-18",
+  "lang": "zh",
+  "title": "Mistral 5 扩充开放模型选择，Perplexity 把编码代理延伸到跨设备、可持续执行的工作台",
+  "summary": "Mistral 5 扩充开放模型选择，Perplexity 把编码代理延伸到跨设备、可持续执行的工作台",
+  "url": "reports/2026-12-18-zh.html"
+ },
+ {
+  "date": "2026-12-18",
+  "lang": "en",
+  "title": "Coding agents are moving from the editor into whole work environments, with trust scopes",
+  "summary": "Coding agents are moving from the editor into whole work environments, with trust scopes, review and long-running execution built in (Cline SDK, Perplexity, Cohere North Code)",
+  "url": "reports/2026-12-18-en.html"
+ },
+ {
   "date": "2026-12-17",
   "lang": "zh",
   "title": "Replit 用公司史上最大的一笔收购买下开源编码 agent Cline（Replit），卖点不是“更会写代码”",
