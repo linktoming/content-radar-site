@@ -1,0 +1,213 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent infrastructure is consolidating around cost, evaluation, and deployment speed · AI Radar</title>
+<meta name="description" content="Agent infrastructure is consolidating around cost, evaluation, and deployment speed. Model tiers are increasingly matched to workload rather than leaderboard rank">
+<link rel="canonical" href="https://radar.sharpener.ai/reports/2026-12-21-en.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="AI Radar" href="/feed-en.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Radar">
+<meta property="og:title" content="Agent infrastructure is consolidating around cost, evaluation, and deployment speed">
+<meta property="og:description" content="Agent infrastructure is consolidating around cost, evaluation, and deployment speed. Model tiers are increasingly matched to workload rather than leaderboard rank">
+<meta property="og:url" content="https://radar.sharpener.ai/reports/2026-12-21-en.html">
+<meta property="og:image" content="https://radar.sharpener.ai/assets/og.png">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-21">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agent infrastructure is consolidating around cost, evaluation, and deployment speed">
+<meta name="twitter:description" content="Agent infrastructure is consolidating around cost, evaluation, and deployment speed. Model tiers are increasingly matched to workload rather than leaderboard rank">
+<meta name="twitter:image" content="https://radar.sharpener.ai/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Agent infrastructure is consolidating around cost, evaluation, and deployment speed","description":"Agent infrastructure is consolidating around cost, evaluation, and deployment speed. Model tiers are increasingly matched to workload rather than leaderboard rank","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","url":"https://radar.sharpener.ai/reports/2026-12-21-en.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://radar.sharpener.ai/reports/2026-12-21-en.html"},"image":"https://radar.sharpener.ai/assets/og.png","author":{"@type":"Person","name":"mingming","url":"https://radar.sharpener.ai","sameAs":["https://x.com/linktoming","https://www.linkedin.com/in/mingmingwang001"]},"publisher":{"@type":"Organization","name":"AI Radar","url":"https://radar.sharpener.ai","logo":{"@type":"ImageObject","url":"https://radar.sharpener.ai/apple-touch-icon.png"}},"isAccessibleForFree":true,"about":[{"@type":"Thing","name":"Artificial intelligence"},{"@type":"Thing","name":"AI agents"},{"@type":"Thing","name":"Large language models"},{"@type":"Thing","name":"AI industry news"}]}</script>
+<style>
+:root{--ground:#ECEDEF;--surface:#F6F7F8;--raised:#FFF;--ink:#141821;--muted:#5C6470;--faint:#8A909A;--line:#D7DADF;--line-soft:#E4E6EA;--east:#C67A16;--west:#3E718F;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Songti SC","Noto Serif CJK SC",Georgia,serif;--mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,monospace}
+@media(prefers-color-scheme:dark){:root{--ground:#0B0E13;--surface:#111620;--raised:#151B26;--ink:#DCE3EC;--muted:#8A94A2;--faint:#5E6875;--line:#252F3C;--line-soft:#1B222D;--east:#E0912E;--west:#5C93B0}}
+:root[data-theme=light]{--ground:#ECEDEF;--surface:#F6F7F8;--raised:#FFF;--ink:#141821;--muted:#5C6470;--faint:#8A909A;--line:#D7DADF;--line-soft:#E4E6EA;--east:#C67A16;--west:#3E718F}
+:root[data-theme=dark]{--ground:#0B0E13;--surface:#111620;--raised:#151B26;--ink:#DCE3EC;--muted:#8A94A2;--faint:#5E6875;--line:#252F3C;--line-soft:#1B222D;--east:#E0912E;--west:#5C93B0}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Segoe UI",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+.meridian{position:fixed;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(180deg,transparent,var(--east) 12%,var(--line) 50%,var(--west) 88%,transparent);opacity:.28;z-index:0}
+@media(max-width:900px){.meridian{display:none}}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ground) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--east);box-shadow:0 0 0 3px color-mix(in srgb,var(--east) 22%,transparent)}
+.controls{display:flex;align-items:center;gap:10px}
+.edtag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.iconbtn{font-family:var(--mono);font-size:12px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:3px;padding:6px 8px;cursor:pointer}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.report-page{position:relative;z-index:1;padding:40px 0 20px}
+.rp-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:22px;border-bottom:1px solid var(--line-soft);margin-bottom:14px;flex-wrap:wrap}
+.pill{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:100px;border:1px solid var(--line);color:var(--west)}
+.rp-title{font-family:var(--serif);font-weight:600;font-size:clamp(25px,4.2vw,36px);line-height:1.2;letter-spacing:-.012em;margin:18px 0 26px;text-wrap:balance}
+.rp-body{font-size:16.5px}
+.rp-body h2{font-family:var(--serif);font-size:26px;letter-spacing:-.01em;margin:40px 0 4px;padding-top:20px;border-top:1px solid var(--line-soft)}
+.rp-body h2:first-child{border-top:0;padding-top:0;margin-top:8px}
+.rp-body h3{font-family:var(--serif);font-size:19px;margin:26px 0 6px}
+.rp-body p{margin:12px 0}
+.rp-body strong{color:var(--ink)}
+.rp-body a{color:var(--east);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--east) 30%,transparent)}
+.rp-body a:hover{border-bottom-color:var(--east)}
+.rp-body ul{padding-left:0;list-style:none}
+.rp-body li{padding:5px 0 5px 20px;position:relative}
+.rp-body li::before{content:"·";position:absolute;left:4px;color:var(--east);font-weight:700}
+.rp-body table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;display:block;overflow-x:auto}
+.rp-body th,.rp-body td{border:1px solid var(--line-soft);padding:8px 10px;text-align:left}
+.rp-body blockquote{margin:16px 0;padding:2px 18px;border-left:2px solid var(--east);color:var(--muted)}
+.rp-nav{margin:46px 0 0;padding-top:22px;border-top:1px solid var(--line-soft);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rp-nav a{display:flex;flex-direction:column;gap:5px;padding:14px 16px;border:1px solid var(--line);border-radius:5px;transition:border-color .2s,transform .18s}
+.rp-nav a:hover{border-color:var(--east);transform:translateY(-2px)}
+.rp-nav .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--east)}
+.rp-nav .t{font-size:14px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rp-nav-next{text-align:right;align-items:flex-end}
+.rp-nav-all{grid-column:1/-1;flex-direction:row!important;justify-content:center;border-style:dashed!important;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+@media(max-width:560px){.rp-nav{grid-template-columns:1fr}.rp-nav-next{text-align:left;align-items:flex-start}}
+.rp-cta{margin:44px 0 10px;padding:26px;background:var(--surface);border:1px solid var(--line);border-radius:5px;text-align:center}
+.rp-cta p{margin:0 0 16px;color:var(--muted)}
+.btn{font-family:var(--mono);font-size:13px;letter-spacing:.04em;padding:12px 20px;border-radius:3px;cursor:pointer;border:1px solid var(--ink);display:inline-block}
+.btn.primary{background:var(--ink);color:var(--ground)}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px 0 50px;margin-top:20px}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:baseline}
+/* the report wrap is only 760px: let the tagline wrap internally so the byline
+   still holds the right edge instead of dropping to its own line */
+.foot .sig{flex:1 1 300px;min-width:0;font-family:var(--serif);font-size:15.5px;line-height:1.7;color:var(--ink)}
+.foot .meta{flex:0 0 auto;white-space:nowrap;font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.06em}
+.foot .dom{color:var(--east)}
+::selection{background:color-mix(in srgb,var(--east) 30%,transparent)}
+</style><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5c11ed430a7843f2abf57ca8d4bcae46"}'></script><!-- End Cloudflare Web Analytics --></head><body>
+<div class="meridian" aria-hidden="true"></div>
+<header><div class="wrap bar">
+  <a class="brand" href="/"><span class="dot"></span><span>AI Radar</span></a>
+  <div class="controls">
+    <span class="edtag">EN edition</span>
+    <button class="iconbtn" id="theme" aria-label="Toggle theme">◐</button>
+  </div>
+</div></header>
+<main class="wrap report-page">
+  <article>
+    <div class="rp-head">
+      <div class="eyebrow"><time datetime="2026-12-21">2026 · 12 · 21 · Daily AI Intelligence</time></div>
+      <span class="pill free">Public · Free</span>
+    </div>
+    <h1 class="rp-title">Agent infrastructure is consolidating around cost, evaluation, and deployment speed</h1>
+    <div class="rp-body"><h2>🔭 Today's Thread</h2>
+<p>Agent infrastructure is consolidating around cost, evaluation, and deployment speed. Model tiers are increasingly matched to workload rather than leaderboard rank. Open models reach serving stacks within days of release. Inference cost is being taken apart into caching, routing, compression, and pipeline work.</p>
+<h2>🎯 Primary</h2>
+<ul>
+<li><a href="https://x.com/CoreWeave/status/2134037833556083178">CoreWeave</a>: Published how OpenClaw connects to its inference and Agent Lens plugins. Model calls and per-run cost records now sit in the same ecosystem.</li>
+<li><a href="https://x.com/demishassabis/status/2134723586468331820">Demis Hassabis</a>: Shared news that Antigravity is extending remote Agents to free and some trial users, lowering the barrier to cloud execution.</li>
+<li><a href="https://x.com/sama/status/2134404866571399541">Sam Altman</a>: Confirmed Skydive is on Windows, with a holiday preview for some Plus users. The desktop collaboration entry point keeps widening.</li>
+<li><a href="https://x.com/demishassabis/status/2133966950648643796">Demis Hassabis</a>: Positioned Gemini Helium for high-frequency tasks, parallel subtasks, and everyday coding.</li>
+<li><a href="https://x.com/GoogleDeepMind/status/2133963961175314607">Google DeepMind</a>: Helium adds a lowest thinking tier and becomes the default Gemini agent model. Lower reasoning overhead for simple tasks is now a default product setting.</li>
+<li><a href="https://x.com/build/status/2134069587792781466">Grok Build</a>: Integrated Helium at $1.50 / $7.50 per million input / output tokens. Distribution into dev tools now follows a release closely.</li>
+<li><a href="https://x.com/MistralAI/status/2134000429050495338">Mistral AI</a>: Showcased community projects built after the Mistral 5 release.</li>
+<li><a href="https://x.com/nvidia/status/2133634176046014569">NVIDIA</a>: Two Mistral NemoChonk models were co-trained on a Nemotron 4 base, an example of cross-company R&amp;D division of labor.</li>
+</ul>
+<h2>💰 Investor</h2>
+<ul>
+<li><a href="https://x.com/MiniMax_AI/status/2133824289829015707">MiniMax</a>: Announced a US-infrastructure version of M4 with high-speed tier pricing. Buyers now weigh speed, cache fees, and region together.</li>
+<li><a href="https://x.com/MiniMax_AI/status/2134089442394870019">MiniMax</a>: M4 is live on Modal, showing open-model availability still depends on hosting partners.</li>
+<li><a href="https://x.com/omnigent_ai/status/2133633765067153601">OmniAgent</a>: Says Omnigent helped Databricks run 700+ software factories and merge 46K PRs last month. This is a vendor-disclosed adoption figure, not proof of quality.</li>
+<li><a href="https://x.com/cohere/status/2134317992062410847">Cohere</a>: North Code became Cohere's main internal coding tool within weeks. This is concrete internal use behind its sovereign coding platform pitch.</li>
+<li><a href="https://x.com/Replit/status/2133976564673208482">Replit</a>: Semgrep built a CRM-synced forecasting dashboard on Replit. Non-engineering teams co-maintaining business tools is closer to real adoption than a one-off demo.</li>
+</ul>
+<h2>🧠 Sense Maker</h2>
+<ul>
+<li><a href="https://x.com/LangChain/status/2133988827559760242">LangChain</a>: Argues tool retrieval is now essential for Agents. Stuffing every tool description into context does not scale.</li>
+<li><a href="https://x.com/warpdotdev/status/2134695814534717567">Warp</a>: Echoes the view that enterprises will run shared cloud multi-agent frameworks. Team-level runtimes are becoming their own product layer.</li>
+<li><a href="https://x.com/omnigent_ai/status/2133991566091907137">OmniAgent</a>: Frames Omnigent's edge as composition, collaboration, and cost. Multi-model competition goes beyond simple model switching.</li>
+<li><a href="https://x.com/perplexity_ai/status/2134086822766759970">Perplexity</a>: In Perplexity's own knowledge-work test, Helium scored 23.3% vs. Opus 5.5 at 16.3%, at 32% lower cost. Read this as specific to Perplexity's test and harness.</li>
+<li><a href="https://x.com/MiniMax_AI/status/2133796168702595286">MiniMax</a>: Cites Fireworks tests showing M4 with a 65% average win rate across 14 benchmarks, at 0.47× median task cost. Cost-effectiveness matters more for deployment than parameter count.</li>
+</ul>
+<h2>🔨 Practitioner</h2>
+<ul>
+<li><a href="https://x.com/vllm_project/status/2134080264263602257">vLLM</a>: Mistral 5 Nano and Flash are supported on main.</li>
+<li><a href="https://x.com/vllm_project/status/2134434815281869118">vLLM</a>: Day-one support for 30B Muse Glimmer 1.5, covering image, video, and 1M context.</li>
+<li><a href="https://x.com/vllm_project/status/2134434827659354585">vLLM</a>: Shared Muse Glimmer recipes for speculative decoding and KV cache. The gains come from model and serving stack together.</li>
+<li><a href="https://x.com/ollama/status/2134403535123231102">Ollama</a>: Muse Glimmer 1.5 (Apache 2.0) now runs locally, bringing a 30B coding model onto personal devices.</li>
+<li><a href="https://x.com/nebiusai/status/2134725527617540100">Nebius</a>: Breaks cheap inference into prefix caching, cache-aware routing, speculative decoding, and shared KV cache. Per-token price is not the whole cost.</li>
+<li><a href="https://x.com/LambdaAPI/status/2134002524688658487">Lambda</a>: ECF8 lossless compression raised DeepSeek-R1 concurrency from 2 to 16 on the same GPUs.</li>
+<li><a href="https://x.com/cohere/status/2134015855277269321">Cohere</a>: Moving audio preprocessing off the API event loop gave 2.5× long-audio throughput. The bottleneck can be the pipeline, not the model.</li>
+<li><a href="https://x.com/cohere/status/2134015854149087697">Cohere</a>: Added online MXFP8 quantization to vLLM, turning BF16 checkpoints into more efficient deployments.</li>
+<li><a href="https://x.com/zeddotdev/status/2133593280277283093">Zed</a>: The Delta CLI extends Agent integrations, and the Pi plugin is open-sourced. Cross-tool collaboration is converging on reusable interfaces.</li>
+</ul>
+<h2>🔥 Pro Hot List</h2>
+<ul>
+<li><a href="https://x.com/LangChain/status/2133681612789547050">LangChain</a>: Reports that raven-1 reached ~90% of Opus 5.5 accuracy at ~1/450 the cost in its tests. Long-task evaluation now has a dedicated-model option.</li>
+<li><a href="https://x.com/LangChain/status/2134095346058063883">LangChain</a>: raven-1 reportedly holds ~5M-token trajectories, so evaluation can cover full execution runs, not just conversation snippets.</li>
+<li><a href="https://x.com/togethercompute/status/2133771174152634712">Together AI</a>: DeepSeek V4.1 Flash 1214 exceeds 650 tokens/s on its coding service. Provider performance varies as much as model choice.</li>
+</ul>
+<h2>👥 My Feeds (by-feed · mine)</h2>
+<ul>
+<li><a href="https://x.com/warpdotdev/status/2133665733548888160">Warp</a>: Shared a coding-Agent evaluation course. Software factories treat quality checks as core, not a post-launch patch.</li>
+<li><a href="https://x.com/zeddotdev/status/2133705355875991786">Zed</a>: Roundup of GPUI hot reload, native macOS views, and experimental iOS support.</li>
+<li><a href="https://x.com/nebiusai/status/2134705883418599430">Nebius</a>: Released an open GPU performance engineering course with 110 labs across 9 modules.</li>
+</ul>
+<h2>🔥 Viral Signals</h2>
+<h3>🔭 Today's Thread</h3>
+<p>Attention clusters on four things: developer trust and control debates, packaged Skills and method systems, concrete generated-video output, and voice-driven agent demos. The general trending lists are driven by holidays and a counter-narrative about rest.</p>
+<h3>🔥 Hot Topics</h3>
+<ul>
+<li><a href="https://www.reddit.com/r/ClaudeAI/comments/1ypbq6v/mit_no_claude_license_just_hit_6k_stars_in_18/">Reddit / ClaudeAI</a> (Reddit · 4,224 pts / 253 comments · platform P100): Discussion of a license restricting Claude's use of open-source work rose to the top. It echoes the Strata dispute post at 2,898 pts. The heat is about developer trust and control, not proven model malice.</li>
+<li><a href="https://www.rednote.com/search_result/6adda229000000002403629e?xsec_token=AB9VxGjVIjd12Jv1Tw8pfI7pJRL3yxT1cLdqifaflKVdI=&amp;xsec_source=">老麦不废话</a> (Xiaohongshu · 20,600 likes · P99 · older post resurfaced via search, card dated 10-25): Packaging capabilities into a few installable Skills drew strong engagement. Together with 技术爬爬虾's 492K-view tutorial, it suggests audiences want bundled setups that cut configuration work.</li>
+<li><a href="https://www.rednote.com/search_result/6acdde8a000000001a023f05?xsec_token=AB146Rkk_zu2CWMBpc5LcJrDd1qSKwhVKFEVLBwvjtyew=&amp;xsec_source=">悉尼流浪汉赖拉里</a> (Xiaohongshu · 4,629 likes · P95 · resurfaced, card dated 10-14): A hands-on test of six AIs sharing memory reframes the 'second brain' as a collaboration-continuity problem. It echoes a Bilibili Obsidian shared-brain tutorial.</li>
+</ul>
+<h3>💥 Breakout Works</h3>
+<ul>
+<li><a href="https://www.douyin.com/video/7721169081240215461">Arvin Lab</a> (Douyin · 269,600 likes · P84): A Kling-animated mythological scene. Alongside a Bilibili snowball-fight animation (206,400 list heat), it shows generated-video attention moving to finished pieces.</li>
+<li><a href="https://www.bilibili.com/video/BV1vfyczoE7U">技术爬爬虾</a> (Bilibili · 492,000 views · P100): A long video organized around overseas practitioners' Skills and philosophy. Method systems beat scattered tips.</li>
+<li><a href="https://www.rednote.com/explore/6accae83000000000b007f15?xsec_token=ABgkn4SttYm6TR05jzyfjL2ZKk_ZCUdFzUPmU7lEs1K1I=&amp;xsec_source=pc_user">秋芝2046</a> (Xiaohongshu · 6,258 likes · P97 · 2026-10-13): A full-workflow course on Agent visual creation. Complete delivery paths have long-tail pull.</li>
+<li><a href="https://www.rednote.com/explore/6b1d21e0000000002a010d9d?xsec_token=ABVjTiQiN0hMxCxObxkV438B2t32tcRkeT2BMHo6n3lAA=&amp;xsec_source=pc_user">凯莉彭</a> (Xiaohongshu · 5,391 likes · P96 · 2026-12-12): Interview with a high-school founder on whether to attend college. The tension between education and real startup choices is concrete.</li>
+<li><a href="https://www.rednote.com/explore/6b24ab8c000000002a00f34a?xsec_token=ABJSSeyw4BxYhqyOWyRJk4O3ivGfXN-9sf-LK5LIOO5LI=&amp;xsec_source=pc_user">哈佛老徐抓AI趋势</a> (Xiaohongshu · 2,324 likes · P90 · 2026-12-18 · 87,325 followers · likes/followers 0.0266× · ~24.2× this issue's nonzero-like median): A voice-controlled computer demo compresses agent capability into 'talk instead of click.' This issue's standout from a small account with follower data.</li>
+<li><a href="https://www.bilibili.com/video/BV1HHCxzKEXf">林亦LYi</a> (Bilibili · 207,000 views · P98): Interviews practitioners already earning from AI. Closer to real business questions than side-hustle lists.</li>
+<li><a href="https://www.bilibili.com/video/BV12rU8ziEoc">硅谷101</a> (Bilibili · 51,000 views · P97): Separates more code output from enterprise productivity. The real question is how code plugs into organizations and workflows.</li>
+</ul>
+<h3>👥 Platform Flow (CN discovery + Reddit)</h3>
+<ul>
+<li><a href="https://www.bilibili.com/video/BV1LvUszKEtH">Bilibili / Skydive hands-on</a> (3,933 views · P94): A first-person Skydive trial. 'One fewer step' lands better than abstract metrics.</li>
+<li><a href="https://www.rednote.com/explore/6b279cf9000000002801384b?xsec_token=ABvtoiuJvefOTzwr3bn3OEaAEFTT_5-_RMq1IAXVCaj-g=&amp;xsec_source=pc_user">凯莉彭</a> (52 likes · P45 · 12-20): An interview on what global businesses did right, not just their revenue.</li>
+<li><a href="https://www.rednote.com/explore/6b252e4d000000000401fbe5?xsec_token=ABPzciWhqPzpld9Zv0dd67CioNb0rfckOh1ksQX2wOdzE=&amp;xsec_source=pc_user">光羽的平行世界</a> (218 likes · P64 · 12-18): An AI 'Li Dan' livestream-sales case study grounds digital humans in commerce content.</li>
+<li><a href="https://www.rednote.com/explore/6b2493b00000000029012d64?xsec_token=ABJSSeyw4BxYhqyOWyRJk4O9e8kwKUeeKKyJxdRF55b08=&amp;xsec_source=pc_user">光羽的平行世界</a> (62 likes · P47 · 12-18): Personal productivity and business productivity are not the same metric.</li>
+<li><a href="https://www.rednote.com/explore/6b1a72a300000000260101e7?xsec_token=ABSjyZUtQpxH8fWoLx6SIMc95MDVXiiW7v4UfEgdxKM2w=&amp;xsec_source=pc_user">光羽的平行世界</a> (15 likes · P26 · 12-10): Turns short-video analysis into steps and a Skill.</li>
+<li><a href="https://www.rednote.com/explore/6b2652fb000000001203a4bd?xsec_token=ABKAqOcX9QfusdkUJDAAgr4rtrdzzTPoTuzJKne5wI5v0=&amp;xsec_source=pc_user">老麦的工具库</a> (810 likes · P81 · 12-19): Video prompts go stale fast. Tool churn competes with learning investment.</li>
+<li><a href="https://www.rednote.com/explore/6ae8128e0000000003008ce2?xsec_token=ABwRNYULp6z7DYYAILxREXRuZ9Zys_TMKeM1ryaIBohhA=&amp;xsec_source=pc_user">老麦的工具库</a> (812 likes · P82 · 11-03): Better PPT visuals as a clear outcome lowers the technical bar.</li>
+<li><a href="https://www.rednote.com/explore/6b02f201000000002a019c5b?xsec_token=ABRFD3e8s-_oL4FpZp4n5EBlJVI69qhLQlS40F04WzW2w=&amp;xsec_source=pc_user">杰夫</a> (769 likes · P81 · 11-22): AI operating Notion, broken into a demonstrable learning process.</li>
+<li><a href="https://www.rednote.com/explore/6aeaff8e000000000402e3f1?xsec_token=AB1Qjvkf_YCzk15wHuS7Mvel_8CP7r8CzzhR6IePA56UE=&amp;xsec_source=pc_user">王雨城Andy</a> (710 likes · P81 · 11-04): Post-meeting delivery. The focus moves from notes to finishing follow-up work.</li>
+<li><a href="https://www.rednote.com/explore/6ae2fc5c000000003703be8d?xsec_token=ABx4xha4b7QNvhrXRv9prJbc61fht6hd3r470dwBPrnAA=&amp;xsec_source=pc_user">王雨城Andy</a> (616 likes · P79 · 10-29): Compares AI subscription bills. Price and work value should be measured separately.</li>
+<li><a href="https://www.rednote.com/explore/6a854cc600000000050203f8?xsec_token=ABXE0rEiMnQae3TcLrQl8yel4XA_uJQCwkZ-bjbIjvZh4=&amp;xsec_source=pc_user">麻省理工长毛兔</a> (1,093 likes · P84 · 08-19): Agents vs. procrastination. Audiences want lower activation cost.</li>
+<li><a href="https://www.rednote.com/explore/6b2224d3000000001300545e?xsec_token=ABxWgFqh0ESsEUvjectT1MgmzoI7MU_7CNEMqn1gZNZqk=&amp;xsec_source=pc_user">斯坦福蒋里博士</a> (117 likes · P53 · 12-16): A promo film generated directly by a model. It shows output quality, not a verified cost advantage.</li>
+<li><a href="https://www.rednote.com/explore/6b1aa933000000001600b3f5?xsec_token=ABSjyZUtQpxH8fWoLx6SIMc3_xo1ghWtT1kEcwcgIPlPQ=&amp;xsec_source=pc_user">Eleven十一学姐</a> (107 likes · P52 · 12-10): A claimed 45-second single generation. This is a creator demo, not a standardized benchmark.</li>
+<li><a href="https://www.rednote.com/explore/6b253dbd000000000c00e3e8?xsec_token=ABPzciWhqPzpld9Zv0dd67CmVNN3ZGgDaPWAFGcYLNJf4=&amp;xsec_source=pc_user">Juang-42号搭车客</a> (12 likes · P24 · 12-18): Doubao-made science explainer animations. / <a href="https://www.rednote.com/explore/6b1a7f5d000000000b0073c3?xsec_token=ABSjyZUtQpxH8fWoLx6SIMc8Mf2P7B2OPc1mqngaZ4BGo=&amp;xsec_source=pc_user">Ad images</a> (2 likes · P8): E-commerce ads moving from templates to original work. / <a href="https://www.rednote.com/explore/6aec95700000000015008d46?xsec_token=AB8VAFiwArdTUTjKMAi_MSB4BBukEgpHFOUjw4U21T05g=&amp;xsec_source=pc_user">AI reverse-engineering</a> (15 likes · P26): Explained through practical uses.</li>
+<li><a href="https://www.rednote.com/explore/6b1a55d3000000001b029736?xsec_token=ABSjyZUtQpxH8fWoLx6SIMc52C6QXMVbiwX998HwylAEg=&amp;xsec_source=pc_user">哈佛老徐抓AI趋势</a> (21 likes · P31 · 12-10): Cross-border payments for AI products going global. Collecting money is part of the chain.</li>
+<li><a href="https://www.rednote.com/explore/6afa70e100000000230134b8?xsec_token=ABsyHTs1iVKpg0d7E6cVd3vJqPW9TFm-iGkBvanw_NOyc=&amp;xsec_source=pc_user">瑶瑶</a> (3 likes · P11): Feishu as a base for multiple bots. / <a href="https://www.rednote.com/explore/6af04635000000000e00e25a?xsec_token=ABGLXfcA9WfVUMlXO8_gJT3G5aGVS-V1Q0l5mmmGCk8hs=&amp;xsec_source=pc_user">Rollback after 7 attempts</a> (44 likes · P42): Keeping an undo path is part of iteration. / <a href="https://www.rednote.com/explore/6aef55b5000000001200908b?xsec_token=AB37PGGrH_Q0-kMs2uIm4mbK_cS0BAxJIh-9BaAVKFC_w=&amp;xsec_source=pc_user">AI makeovers for big IPs</a> (11 likes · P21): Serving people who already own content assets.</li>
+<li><a href="https://www.rednote.com/explore/6b27e632000000000d03368e?xsec_token=ABvtoiuJvefOTzwr3bn3OEaKv2ELVFb9rhJenZO9Gt8ek=&amp;xsec_source=pc_user">清华姜学长</a> (12 likes · P24 · 12-20): An 'impossible list' of AI failures as reviewable capability limits. / <a href="https://www.rednote.com/explore/6b269c09000000000b006756?xsec_token=ABKAqOcX9QfusdkUJDAAgr4lAdq_M6QcANj00g1NVSjQs=&amp;xsec_source=pc_user">What happens after you hit enter</a> (28 likes · P36 · 12-19): Explains how AI works behind the scenes.</li>
+</ul>
+<h3>🌊 Today's Social Trending (general, not AI-only)</h3>
+<ul>
+<li><a href="https://www.toutiao.com/trending/7721378162600316443/?category_name=topic_innerflow&amp;event_type=hot_board&amp;log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227721378162600316443%22%2C%22hot_board_impr_id%22%3A%222026122103550695B418A2DC490743CAEE%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E2%80%9C%E5%A4%A7%E7%9D%A1%E7%90%86%E8%AE%BA%E2%80%9D%E7%81%AB%E5%88%B0%E5%9B%BD%E5%A4%96%22%7D&amp;rank=&amp;style_id=40132&amp;topic_id=7721378162600316443">Toutiao / 'Big Sleep Theory'</a> (heat 13,047,799): A rest narrative that contrasts with AI efficiency talk. The debate is about effort, recovery, and control over one's life.</li>
+<li><a href="https://www.douyin.com/search/%E5%86%AC%E8%87%B3%E6%9C%80%E6%83%B3%E5%90%83%E7%9A%84%E9%A5%BA%E5%AD%90belike">Douyin / Winter Solstice dumplings</a> (heat 11,405,588): Seasonal food and family experience offer an entry point with no technical background needed.</li>
+<li><a href="https://www.douyin.com/search/%E8%BF%99%E5%B1%8A%E7%BD%91%E5%8F%8B%E5%BC%80%E5%A7%8B%E8%87%AA%E5%B7%B1%E6%89%8B%E6%90%93%E6%98%A5%E6%99%9A%E7%9F%AD%E7%89%87">Douyin / DIY Spring Festival Gala</a> (heat 9,352,660): Netizen-made Gala shorts turn the holiday from something watched into participatory creation.</li>
+</ul>
+<h3>🧭 What I Can Take Away</h3>
+<ul>
+<li>Package methods as installable Skills or end-to-end workflows. Bundles outperform scattered tips.</li>
+<li>Show agents as concrete outcomes ('talk instead of click,' finished video), not capability claims.</li>
+<li>Address trust and control head-on in developer content; that debate is hot.</li>
+<li>Holiday participation and the rest/recovery counter-narrative are timely, non-technical hooks.</li>
+<li>Label creator demos and single-source numbers as demos, not verified benchmarks.</li>
+</ul></div>
+  </article>
+  <!--NAV--><nav class="rp-nav" aria-label="Previous/Next"><a class="rp-nav-prev" href="/reports/2026-12-19-en.html" rel="prev"><span class="k">← Previous</span><span class="t">Generation is getting cheaper to start, but verification, continuity and real-world integration still decide its value</span></a><span></span><a class="rp-nav-all" href="/archive-en.html">All issues →</a></nav><!--/NAV-->
+  <div class="rp-cta">
+    <p>This is the full public edition. Want the daily story angles, or a radar built for your market positioning?</p>
+    <a class="btn primary" href="/#channels">See how to subscribe →</a>
+  </div>
+</main>
+<footer><div class="wrap foot"><div class="sig">AI market radar. Free report daily covering both west and east.<br><a class="dom" href="/">radar.sharpener.ai</a> · RSS <a class="dom" href="/feed-en.xml">English</a> · <a class="dom" href="/feed-zh.xml">中文</a></div><div class="meta">by mingming · <a class="dom" href="https://www.linkedin.com/feed/update/urn:li:activity:7486985159095889920/" target="_blank" rel="noopener">build story</a> · <a class="dom" href="https://x.com/linktoming" target="_blank" rel="noopener me">X</a> · <a class="dom" href="https://www.linkedin.com/in/mingmingwang001" target="_blank" rel="noopener me">LinkedIn</a></div></div></footer>
+<script>
+const root=document.documentElement;
+(function(){let t;try{t=localStorage.getItem("cr-theme")}catch(e){}if(t)root.setAttribute("data-theme",t);})();
+document.getElementById("theme").addEventListener("click",()=>{const c=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");root.setAttribute("data-theme",c==="dark"?"light":"dark");try{localStorage.setItem("cr-theme",c==="dark"?"light":"dark")}catch(e){}});
+</script></body></html>

@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-21",
+  "lang": "zh",
+  "title": "Harvey 缩短执行链路、LangChain 专攻轨迹评估，Agent 开始比谁能把任务做稳",
+  "summary": "Harvey 缩短执行链路、LangChain 专攻轨迹评估，Agent 开始比谁能把任务做稳",
+  "url": "reports/2026-12-21-zh.html"
+ },
+ {
+  "date": "2026-12-21",
+  "lang": "en",
+  "title": "Agent infrastructure is consolidating around cost, evaluation, and deployment speed",
+  "summary": "Agent infrastructure is consolidating around cost, evaluation, and deployment speed. Model tiers are increasingly matched to workload rather than leaderboard rank",
+  "url": "reports/2026-12-21-en.html"
+ },
+ {
   "date": "2026-12-19",
   "lang": "zh",
   "title": "OpenAI 把实时视频、动态界面和营销流程接进 ChatGPT，AI 产品开始围绕完整任务重组",
