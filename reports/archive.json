@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-23",
+  "lang": "zh",
+  "title": "Opus 5.6 上线次日，开发者一边承认它最会做 3D 和视觉，一边为护栏和数据保留吵翻了 HN",
+  "summary": "Opus 5.6 上线次日，开发者一边承认它最会做 3D 和视觉，一边为护栏和数据保留吵翻了 HN",
+  "url": "reports/2026-12-23-zh.html"
+ },
+ {
+  "date": "2026-12-23",
+  "lang": "en",
+  "title": "The labs are shipping stronger models while publishing more about how they restrain them",
+  "summary": "The labs are shipping stronger models while publishing more about how they restrain them. Anthropic is piloting a \"speed limit\" on self-improvement",
+  "url": "reports/2026-12-23-en.html"
+ },
+ {
   "date": "2026-12-22",
   "lang": "zh",
   "title": "Claude Opus 5.6 与 OpenAI 的 GPT-Ada 同一天把 GDPx 推过 33%，前沿能力开始按「谁拿得到」分层发放",
