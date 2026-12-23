@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-24",
+  "lang": "zh",
+  "title": "AI 正把“生成一个结果”推进成“交付一个还能继续编辑的工作环境”。 三维控制、图层拆分、视频工具接口与企业上下文共同指向这一变化",
+  "summary": "AI 正把“生成一个结果”推进成“交付一个还能继续编辑的工作环境”。 三维控制、图层拆分、视频工具接口与企业上下文共同指向这一变化",
+  "url": "reports/2026-12-24-zh.html"
+ },
+ {
+  "date": "2026-12-24",
+  "lang": "en",
+  "title": "AI products are increasingly selling a controllable work process, not a single output",
+  "summary": "AI products are increasingly selling a controllable work process, not a single output. Editable layers, animation and 3D tools, finance workbenches and verified security patches all point that way",
+  "url": "reports/2026-12-24-en.html"
+ },
+ {
   "date": "2026-12-23",
   "lang": "zh",
   "title": "Opus 5.6 上线次日，开发者一边承认它最会做 3D 和视觉，一边为护栏和数据保留吵翻了 HN",
