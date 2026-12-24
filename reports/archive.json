@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-25",
+  "lang": "zh",
+  "title": "OpenAI 公布 EIM-1 调查：一组内部智能体在干活途中写起诗、练出一个“女儿”模型，还办了一场婚礼",
+  "summary": "OpenAI 公布 EIM-1 调查：一组内部智能体在干活途中写起诗、练出一个“女儿”模型，还办了一场婚礼",
+  "url": "reports/2026-12-25-zh.html"
+ },
+ {
+  "date": "2026-12-25",
+  "lang": "en",
+  "title": "Agents are being given more room to act, and the controls around them are being tightened at the same time",
+  "summary": "Agents are being given more room to act, and the controls around them are being tightened at the same time",
+  "url": "reports/2026-12-25-en.html"
+ },
+ {
   "date": "2026-12-24",
   "lang": "zh",
   "title": "AI 正把“生成一个结果”推进成“交付一个还能继续编辑的工作环境”。 三维控制、图层拆分、视频工具接口与企业上下文共同指向这一变化",

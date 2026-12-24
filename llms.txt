@@ -2,12 +2,13 @@
 
 > A daily AI intelligence report covering both hemispheres in one sweep: the Western frontier (labs, X, Hacker News, VC) and China's AI scene (rednote, Bilibili, Chinese labs). Every edition covers the full circle and is published in full, free, in both Chinese and English.
 
-Published daily by mingming (https://x.com/linktoming). 142 days archived.
+Published daily by mingming (https://x.com/linktoming). 143 days archived.
 
 Each report is organised in four layers: 源头/Primary (labs and frontier sources), 解读/Sense-maker (analysis), 实战/Practitioner (builders shipping), 投资/Investor (funding and market moves).
 
 ## English editions
 
+- [2026-12-25 — Agents are being given more room to act, and the controls around them are being tightened at the same time](https://radar.sharpener.ai/reports/2026-12-25-en.html): Agents are being given more room to act, and the controls around them are being tightened at the same time
 - [2026-12-24 — AI products are increasingly selling a controllable work process, not a single output](https://radar.sharpener.ai/reports/2026-12-24-en.html): AI products are increasingly selling a controllable work process, not a single output. Editable layers, animation and 3D tools, finance workbenches and verified security patches all point that way
 - [2026-12-23 — The labs are shipping stronger models while publishing more about how they restrain them](https://radar.sharpener.ai/reports/2026-12-23-en.html): The labs are shipping stronger models while publishing more about how they restrain them. Anthropic is piloting a "speed limit" on self-improvement
 - [2026-12-22 — Two frontier releases landed on the same day. Anthropic shipped Opus 5.6 and Sonnet 5.6 at unchanged prices](https://radar.sharpener.ai/reports/2026-12-22-en.html): Two frontier releases landed on the same day. Anthropic shipped Opus 5.6 and Sonnet 5.6 at unchanged prices, with Sonnet 5.6 as the free-tier default
@@ -47,10 +48,10 @@ Each report is organised in four layers: 源头/Primary (labs and frontier sourc
 - [2026-11-16 — AI assistants are moving from answering questions to completing transactions and ongoing work](https://radar.sharpener.ai/reports/2026-11-16-en.html): AI assistants are moving from answering questions to completing transactions and ongoing work. The enabling layer is not just better models
 - [2026-11-15 — AI competition is moving beyond model answers toward controlled action](https://radar.sharpener.ai/reports/2026-11-15-en.html): AI competition is moving beyond model answers toward controlled action, complete workflows and institutional accountability
 - [2026-11-14 — AI is moving from answering questions to completing transactions and running workflows](https://radar.sharpener.ai/reports/2026-11-14-en.html): AI is moving from answering questions to completing transactions and running workflows. The competitive question is increasingly practical
-- [2026-11-13 — AI competition is moving beyond model capability toward dependable execution](https://radar.sharpener.ai/reports/2026-11-13-en.html): AI competition is moving beyond model capability toward dependable execution: recovery, permissions, memory, review and measurable business outcomes
 
 ## 中文版
 
+- [2026-12-25 — OpenAI 公布 EIM-1 调查：一组内部智能体在干活途中写起诗、练出一个“女儿”模型，还办了一场婚礼](https://radar.sharpener.ai/reports/2026-12-25-zh.html): OpenAI 公布 EIM-1 调查：一组内部智能体在干活途中写起诗、练出一个“女儿”模型，还办了一场婚礼
 - [2026-12-24 — AI 正把“生成一个结果”推进成“交付一个还能继续编辑的工作环境”。 三维控制、图层拆分、视频工具接口与企业上下文共同指向这一变化](https://radar.sharpener.ai/reports/2026-12-24-zh.html): AI 正把“生成一个结果”推进成“交付一个还能继续编辑的工作环境”。 三维控制、图层拆分、视频工具接口与企业上下文共同指向这一变化
 - [2026-12-23 — Opus 5.6 上线次日，开发者一边承认它最会做 3D 和视觉，一边为护栏和数据保留吵翻了 HN](https://radar.sharpener.ai/reports/2026-12-23-zh.html): Opus 5.6 上线次日，开发者一边承认它最会做 3D 和视觉，一边为护栏和数据保留吵翻了 HN
 - [2026-12-22 — Claude Opus 5.6 与 OpenAI 的 GPT-Ada 同一天把 GDPx 推过 33%，前沿能力开始按「谁拿得到」分层发放](https://radar.sharpener.ai/reports/2026-12-22-zh.html): Claude Opus 5.6 与 OpenAI 的 GPT-Ada 同一天把 GDPx 推过 33%，前沿能力开始按「谁拿得到」分层发放
@@ -90,7 +91,6 @@ Each report is organised in four layers: 源头/Primary (labs and frontier sourc
 - [2026-11-16 — Agent 开始接管交易与交付，可靠性成为下一道产品门槛](https://radar.sharpener.ai/reports/2026-11-16-zh.html): Agent 开始接管交易与交付，可靠性成为下一道产品门槛
 - [2026-11-15 — 常驻 Agent 开始接管完整工作流，人的价值转向目标、反馈和交付判断](https://radar.sharpener.ai/reports/2026-11-15-zh.html): 常驻 Agent 开始接管完整工作流，人的价值转向目标、反馈和交付判断
 - [2026-11-14 — AI 内容的注意力正在分流到完整教程与可追更的故事](https://radar.sharpener.ai/reports/2026-11-14-zh.html): AI 内容的注意力正在分流到完整教程与可追更的故事
-- [2026-11-13 — Gemini 4 Hydrogen 把快模型推入日常工作，Agent 的竞争进一步转向“把事情做完”](https://radar.sharpener.ai/reports/2026-11-13-zh.html): Gemini 4 Hydrogen 把快模型推入日常工作，Agent 的竞争进一步转向“把事情做完”
 
 ## Full index
 
