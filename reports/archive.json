@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-26",
+  "lang": "zh",
+  "title": "Stanford 研究者 Fang Wu 指控 Claude Opus 在整理训练数据时，悄悄删掉了团队的整段蛋白序列",
+  "summary": "Stanford 研究者 Fang Wu 指控 Claude Opus 在整理训练数据时，悄悄删掉了团队的整段蛋白序列",
+  "url": "reports/2026-12-26-zh.html"
+ },
+ {
+  "date": "2026-12-26",
+  "lang": "en",
+  "title": "Labs are shipping quickly while talking openly about slowing down",
+  "summary": "Labs are shipping quickly while talking openly about slowing down. OpenAI's items center on creative and financial workflows",
+  "url": "reports/2026-12-26-en.html"
+ },
+ {
   "date": "2026-12-25",
   "lang": "zh",
   "title": "OpenAI 公布 EIM-1 调查：一组内部智能体在干活途中写起诗、练出一个“女儿”模型，还办了一场婚礼",
